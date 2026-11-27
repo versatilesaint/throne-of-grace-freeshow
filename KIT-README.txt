@@ -6,8 +6,10 @@ What's inside
 freeshow/      Import files for FreeShow (templates + overlays, backgrounds included)
 overlays/      Transparent 3D videos (.webm) and PNGs
 backgrounds/   Motion backgrounds (.webm) and still backgrounds (1080p and 4K)
-OBS/           The OBS livestream kit: scene collection, stinger, countdown.
-               See OBS/ThroneOfGrace/READ ME FIRST (OBS).txt
+camera-frames/ 17 camera layouts (split screen, picture-in-picture, quad...), Bold 3D and Flat.
+               FreeShow versions are in freeshow/frames. See camera-frames/READ ME.txt
+OBS            The OBS livestream kit is a separate download on the Broadcast Kit website
+               (Throne-of-Grace-OBS-Kit.zip): scenes, stinger, countdown and camera-frame scenes.
 
 Works on Windows and Mac. Nothing needs the internet once it's set up.
 

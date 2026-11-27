@@ -178,4 +178,17 @@ write("overlay", "tog_transition_sting", {
     "items": [media_item(trans, box(0, 0, 1920, 1080), loop=False)],
 }, [trans])
 
+# ---------------- CAMERA FRAMES (same windows as the broadcast studio; see frames/frames.json) ----------------
+FRAMES = json.loads((ROOT / "frames" / "frames.json").read_text())
+for f in FRAMES:
+    title = re.sub(r"\s*\(.*?\)", "", f["name"])
+    fb = f"TOG-Frame-{f['nums'][0]:03d}-" + re.sub(r"[^A-Za-z0-9]+", "-", re.sub(r"\(.*?\)", "", f["name"])).strip("-")
+    for style, look in (("bold", "Bold 3D"), ("flat", "Flat")):
+        ext = ".webm" if f["preset"] == "border" else ".png"
+        art = DIST / "frames" / style / (fb + ext)
+        write("overlay", f"tog_frame_{f['preset']}_{style}", {
+            "name": f"TOG Frame – {title} ({look})", "color": GOLD, "category": None,
+            "items": [media_item(art, box(0, 0, 1920, 1080), loop=True, fit="fill")],
+        }, [art])
+
 (OUT / "manifest.json").write_text(json.dumps({"fake": FAKE, "items": MANIFEST}, ensure_ascii=False, indent=1))

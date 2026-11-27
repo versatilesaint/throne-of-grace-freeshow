@@ -61,6 +61,8 @@
   .bgswitch{display:flex;gap:6px;flex-wrap:wrap}
   .bgswitch button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
   .bgswitch button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+  .row-wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .holes{font:600 12px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);margin:0}
   .obs-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
   @media (max-width:820px){ .obs-hero{grid-template-columns:1fr} }
   @media (max-width:420px){ .grid{grid-template-columns:1fr} }
@@ -74,6 +76,7 @@
     <p class="sub">3D animated overlays, motion backgrounds and ready-to-import templates for the projection screen (FreeShow) and the livestream (OBS). It all runs offline on Windows or Mac.</p>
     <div class="cta">
       <a class="btn gold" href="downloads/Throne-of-Grace-FreeShow-Kit.zip" download>⬇ Download full offline kit</a>
+      <a class="btn ghost" href="#frames">Camera frames</a>
       <a class="btn ghost" href="#obs">OBS kit</a>
       <a class="btn ghost" href="#setup">FreeShow setup guide</a>
     </div>
@@ -97,6 +100,27 @@
     <h2>Templates</h2>
     <p>Each template includes its background. The text shown here is sample text: FreeShow fills in your own lyrics, Scripture or announcement text.</p>
     <div class="grid" id="template-grid"></div>
+  </section>
+
+  <section id="frames">
+    <h2>Camera frames</h2>
+    <p>17 camera layouts with see-through windows: one camera, picture-in-picture, two, three or four cameras, split screen, camera with Scripture, lyrics, slides, an announcement or a countdown, interviews, video-call guests and more. Each comes in two looks. The cameras stay in OBS, under the windows. The same frames are live templates on the <a href="https://broadcast.rccgthroneofgracehessleuk.org/control" target="_blank" rel="noopener">broadcast control page</a> (Templates › 6. Camera overlays), where they are resizable and can move the OBS cameras for you.</p>
+    <div class="row-wrap">
+      <div class="bgswitch" id="frlook" role="group" aria-label="Frame look">
+        <button data-look="bold" aria-pressed="true">Bold 3D</button>
+        <button data-look="flat" aria-pressed="false">Flat</button>
+      </div>
+      <a class="btn gold small" href="downloads/Throne-of-Grace-Camera-Frames.zip" download>⬇ All camera frames (zip)</a>
+    </div>
+    <div style="height:14px"></div>
+    <div class="grid" id="frame-grid"></div>
+    <div style="height:18px"></div>
+    <ol class="steps">
+      <li><b>OBS:</b> the OBS kit already has a scene for every frame (<em>TOG Frame • …</em>) with Camera 1–4, Slides and Guest placed under the windows. Double-click each camera once to pick the device. Window labels and panel text are ordinary OBS text sources you can double-click to edit.</li>
+      <li><b>By hand:</b> add the frame PNG (or the border WebM) as an Image or Media source above your cameras. Each card lists the window positions; in OBS use <em>Edit Transform</em>: Position X/Y, Bounding Box <em>Scale to outer bounds</em> with the window's width and height, and tick <em>Crop to Bounding Box</em>.</li>
+      <li><b>FreeShow:</b> import the frame's <code>.fsoverlay</code> (File › Import › More options › Overlay) to put it over a FreeShow camera or video slide.</li>
+      <li><b>Live (recommended for services):</b> on the control page choose the frame, change labels, sizes and look, and switch on <em>Settings › Camera frames in OBS › Automatic placement</em>. The FreeShow link then moves the OBS cameras under the windows as you switch frames.</li>
+    </ol>
   </section>
 
   <section id="obs">
@@ -170,7 +194,7 @@
 <footer class="wrap">Throne of Grace · RCCG · FreeShow projection kit</footer>
 
 <script>
-const MANIFEST = {"fake": "/ThroneOfGrace-FreeShow/media/", "items": [{"kind": "template", "file": "TOG-Lyrics.fstemplate", "data": {"name": "TOG Lyrics", "color": "#f3c44a", "category": "song", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Motion-Background.webm"}, "items": [{"style": "top:110px;left:80px;width:1760px;height:720px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "Lyrics", "style": "font-family: Arial;font-size: 92px;font-weight: bold;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_lyrics"}, "media": ["backgrounds/TOG-Motion-Background.webm"]}, {"kind": "template", "file": "TOG-Lyrics-Livestream.fstemplate", "data": {"name": "TOG Lyrics – Livestream", "color": "#f3c44a", "category": "song", "items": [{"style": "top:790px;left:160px;width:1600px;height:230px;background-color: rgb(6 61 28 / 0.88);border-radius: 18px;border-top: 6px solid #f3c44a;border-bottom: 6px solid #e3141b;padding: 10px 30px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "Lyrics", "style": "font-family: Arial;font-size: 62px;font-weight: bold;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_lyrics_livestream"}, "media": []}, {"kind": "template", "file": "TOG-Scripture.fstemplate", "data": {"name": "TOG Scripture", "color": "#f3c44a", "category": "scripture", "settings": {"mode": "scripture", "backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Scripture.jpg"}, "items": [{"style": "top:70px;left:560px;width:800px;height:100px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_reference}", "style": "font-family: Georgia;font-size: 54px;font-weight: bold;color: #0a1250;"}]}], "textFit": "shrinkToFit"}, {"style": "top:250px;left:150px;width:1620px;height:660px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_number} ", "style": "font-family: Georgia;font-size: 40px;font-weight: bold;color: #f3c44a;"}, {"value": "{scripture_text}", "style": "font-family: Georgia;font-size: 74px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:950px;left:140px;width:1200px;height:60px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "{scripture_name}", "style": "font-family: Arial;font-size: 32px;color: rgb(243 196 74 / 0.9);"}]}]}], "id": "tog_bible"}, "media": ["backgrounds/1080p/TOG-Scripture.jpg"]}, {"kind": "template", "file": "TOG-Scripture-Motion.fstemplate", "data": {"name": "TOG Scripture – Motion", "color": "#f3c44a", "category": "scripture", "settings": {"mode": "scripture", "backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Motion-Background-Dark.webm"}, "items": [{"style": "top:90px;left:120px;width:1680px;height:660px;background-color: rgb(0 0 0 / 0.35);border-radius: 24px;border: 3px solid rgb(243 196 74 / 0.8);padding: 30px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_number} ", "style": "font-family: Georgia;font-size: 40px;font-weight: bold;color: #f3c44a;"}, {"value": "{scripture_text}", "style": "font-family: Georgia;font-size: 72px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:780px;left:120px;width:1680px;height:80px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_reference}", "style": "font-family: Georgia;font-size: 56px;font-weight: bold;color: #f3c44a;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}]}, {"style": "top:855px;left:120px;width:1680px;height:50px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_name}", "style": "font-family: Arial;font-size: 32px;color: rgb(255 255 255 / 0.75);"}]}]}], "id": "tog_bible_motion"}, "media": ["backgrounds/TOG-Motion-Background-Dark.webm"]}, {"kind": "template", "file": "TOG-Scripture-Livestream.fstemplate", "data": {"name": "TOG Scripture – Livestream", "color": "#f3c44a", "category": "scripture", "settings": {"mode": "scripture"}, "items": [{"style": "top:745px;left:160px;width:1600px;height:220px;background-color: rgb(10 18 80 / 0.9);border-radius: 18px;border-top: 6px solid #f3c44a;padding: 10px 30px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_text}", "style": "font-family: Georgia;font-size: 52px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:965px;left:160px;width:900px;height:70px;background-color: #0f8a3c;border-radius: 0 0 18px 18px;border-bottom: 5px solid #e3141b;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_reference}", "style": "font-family: Georgia;font-size: 40px;font-weight: bold;color: #f3c44a;"}]}]}], "id": "tog_bible_livestream"}, "media": []}, {"kind": "template", "file": "TOG-Announcement.fstemplate", "data": {"name": "TOG Announcement", "color": "#f3c44a", "category": "presentation", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Announcement.jpg"}, "items": [{"style": "top:100px;left:820px;width:1000px;height:190px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "ANNOUNCEMENT", "style": "font-family: Arial Black;font-size: 80px;color: #f3c44a;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:340px;left:820px;width:1000px;height:560px;", "align": "align-items: flex-start; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "Details go here", "style": "font-family: Arial;font-size: 54px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_announcement"}, "media": ["backgrounds/1080p/TOG-Announcement.jpg"]}, {"kind": "template", "file": "TOG-Sermon.fstemplate", "data": {"name": "TOG Sermon", "color": "#f3c44a", "category": "presentation", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Sermon.jpg"}, "items": [{"style": "top:425px;left:210px;width:1500px;height:200px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "SERMON TITLE", "style": "font-family: Arial Black;font-size: 96px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:625px;left:260px;width:1400px;height:260px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "Sermon point or scripture", "style": "font-family: Arial;font-size: 58px;color: #f3c44a;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_sermon"}, "media": ["backgrounds/1080p/TOG-Sermon.jpg"]}, {"kind": "template", "file": "TOG-Welcome.fstemplate", "data": {"name": "TOG Welcome", "color": "#f3c44a", "category": "presentation", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Welcome.jpg"}, "items": [{"style": "top:845px;left:260px;width:1400px;height:100px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "WELCOME HOME", "style": "font-family: Arial Black;font-size: 64px;color: #ffffff;letter-spacing: 6px;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}]}], "id": "tog_welcome"}, "media": ["backgrounds/1080p/TOG-Welcome.jpg"]}, {"kind": "overlay", "file": "TOG-Corner-Logo-3D.fsoverlay", "data": {"name": "TOG Corner Logo 3D", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Corner-Logo-3D.webm", "style": "top:18px;left:1500px;width:400px;height:250px;", "fit": "contain", "loop": true, "muted": true}], "id": "tog_corner_logo"}, "media": ["overlays/TOG-Corner-Logo-3D.webm"]}, {"kind": "overlay", "file": "TOG-Corner-Logo-Static.fsoverlay", "data": {"name": "TOG Corner Logo (Static)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Corner-Logo.png", "style": "top:18px;left:1500px;width:400px;height:250px;", "fit": "contain", "loop": true, "muted": true}], "id": "tog_corner_logo_static"}, "media": ["overlays/TOG-Corner-Logo.png"]}, {"kind": "overlay", "file": "TOG-Lower-Third.fsoverlay", "data": {"name": "TOG Lower Third", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Lower-Third-3D.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "contain", "loop": true, "muted": true}, {"style": "top:828px;left:420px;width:880px;height:84px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "Speaker Name", "style": "font-family: Arial Black;font-size: 54px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:922px;left:420px;width:760px;height:62px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "Title • Ministry", "style": "font-family: Arial;font-size: 36px;font-weight: bold;color: #f3c44a;"}]}], "textFit": "shrinkToFit"}], "id": "tog_lower_third"}, "media": ["overlays/TOG-Lower-Third-3D.webm"]}, {"kind": "overlay", "file": "TOG-Intro-Sting.fsoverlay", "data": {"name": "TOG Intro Sting", "color": "#f3c44a", "category": null, "displayDuration": 7, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Intro-Sting.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "contain", "loop": false, "muted": true}], "id": "tog_intro_sting"}, "media": ["overlays/TOG-Intro-Sting.webm"]}, {"kind": "overlay", "file": "TOG-Transition-Sting.fsoverlay", "data": {"name": "TOG Transition Sting", "color": "#f3c44a", "category": null, "displayDuration": 2.5, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Transition-Sting.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "contain", "loop": false, "muted": true}], "id": "tog_transition_sting"}, "media": ["overlays/TOG-Transition-Sting.webm"]}]};
+const MANIFEST = {"fake": "/ThroneOfGrace-FreeShow/media/", "items": [{"kind": "template", "file": "TOG-Lyrics.fstemplate", "data": {"name": "TOG Lyrics", "color": "#f3c44a", "category": "song", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Motion-Background.webm"}, "items": [{"style": "top:110px;left:80px;width:1760px;height:720px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "Lyrics", "style": "font-family: Arial;font-size: 92px;font-weight: bold;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_lyrics"}, "media": ["backgrounds/TOG-Motion-Background.webm"]}, {"kind": "template", "file": "TOG-Lyrics-Livestream.fstemplate", "data": {"name": "TOG Lyrics – Livestream", "color": "#f3c44a", "category": "song", "items": [{"style": "top:790px;left:160px;width:1600px;height:230px;background-color: rgb(6 61 28 / 0.88);border-radius: 18px;border-top: 6px solid #f3c44a;border-bottom: 6px solid #e3141b;padding: 10px 30px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "Lyrics", "style": "font-family: Arial;font-size: 62px;font-weight: bold;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_lyrics_livestream"}, "media": []}, {"kind": "template", "file": "TOG-Scripture.fstemplate", "data": {"name": "TOG Scripture", "color": "#f3c44a", "category": "scripture", "settings": {"mode": "scripture", "backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Scripture.jpg"}, "items": [{"style": "top:70px;left:560px;width:800px;height:100px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_reference}", "style": "font-family: Georgia;font-size: 54px;font-weight: bold;color: #0a1250;"}]}], "textFit": "shrinkToFit"}, {"style": "top:250px;left:150px;width:1620px;height:660px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_number} ", "style": "font-family: Georgia;font-size: 40px;font-weight: bold;color: #f3c44a;"}, {"value": "{scripture_text}", "style": "font-family: Georgia;font-size: 74px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:950px;left:140px;width:1200px;height:60px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "{scripture_name}", "style": "font-family: Arial;font-size: 32px;color: rgb(243 196 74 / 0.9);"}]}]}], "id": "tog_bible"}, "media": ["backgrounds/1080p/TOG-Scripture.jpg"]}, {"kind": "template", "file": "TOG-Scripture-Motion.fstemplate", "data": {"name": "TOG Scripture – Motion", "color": "#f3c44a", "category": "scripture", "settings": {"mode": "scripture", "backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Motion-Background-Dark.webm"}, "items": [{"style": "top:90px;left:120px;width:1680px;height:660px;background-color: rgb(0 0 0 / 0.35);border-radius: 24px;border: 3px solid rgb(243 196 74 / 0.8);padding: 30px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_number} ", "style": "font-family: Georgia;font-size: 40px;font-weight: bold;color: #f3c44a;"}, {"value": "{scripture_text}", "style": "font-family: Georgia;font-size: 72px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:780px;left:120px;width:1680px;height:80px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_reference}", "style": "font-family: Georgia;font-size: 56px;font-weight: bold;color: #f3c44a;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}]}, {"style": "top:855px;left:120px;width:1680px;height:50px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_name}", "style": "font-family: Arial;font-size: 32px;color: rgb(255 255 255 / 0.75);"}]}]}], "id": "tog_bible_motion"}, "media": ["backgrounds/TOG-Motion-Background-Dark.webm"]}, {"kind": "template", "file": "TOG-Scripture-Livestream.fstemplate", "data": {"name": "TOG Scripture – Livestream", "color": "#f3c44a", "category": "scripture", "settings": {"mode": "scripture"}, "items": [{"style": "top:745px;left:160px;width:1600px;height:220px;background-color: rgb(10 18 80 / 0.9);border-radius: 18px;border-top: 6px solid #f3c44a;padding: 10px 30px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_text}", "style": "font-family: Georgia;font-size: 52px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:965px;left:160px;width:900px;height:70px;background-color: #0f8a3c;border-radius: 0 0 18px 18px;border-bottom: 5px solid #e3141b;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "{scripture_reference}", "style": "font-family: Georgia;font-size: 40px;font-weight: bold;color: #f3c44a;"}]}]}], "id": "tog_bible_livestream"}, "media": []}, {"kind": "template", "file": "TOG-Announcement.fstemplate", "data": {"name": "TOG Announcement", "color": "#f3c44a", "category": "presentation", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Announcement.jpg"}, "items": [{"style": "top:100px;left:820px;width:1000px;height:190px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "ANNOUNCEMENT", "style": "font-family: Arial Black;font-size: 80px;color: #f3c44a;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:340px;left:820px;width:1000px;height:560px;", "align": "align-items: flex-start; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "Details go here", "style": "font-family: Arial;font-size: 54px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_announcement"}, "media": ["backgrounds/1080p/TOG-Announcement.jpg"]}, {"kind": "template", "file": "TOG-Sermon.fstemplate", "data": {"name": "TOG Sermon", "color": "#f3c44a", "category": "presentation", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Sermon.jpg"}, "items": [{"style": "top:425px;left:210px;width:1500px;height:200px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "SERMON TITLE", "style": "font-family: Arial Black;font-size: 96px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:625px;left:260px;width:1400px;height:260px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "Sermon point or scripture", "style": "font-family: Arial;font-size: 58px;color: #f3c44a;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}], "id": "tog_sermon"}, "media": ["backgrounds/1080p/TOG-Sermon.jpg"]}, {"kind": "template", "file": "TOG-Welcome.fstemplate", "data": {"name": "TOG Welcome", "color": "#f3c44a", "category": "presentation", "settings": {"backgroundPath": "/ThroneOfGrace-FreeShow/media/TOG-Welcome.jpg"}, "items": [{"style": "top:845px;left:260px;width:1400px;height:100px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: center;", "text": [{"value": "WELCOME HOME", "style": "font-family: Arial Black;font-size: 64px;color: #ffffff;letter-spacing: 6px;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}]}], "id": "tog_welcome"}, "media": ["backgrounds/1080p/TOG-Welcome.jpg"]}, {"kind": "overlay", "file": "TOG-Corner-Logo-3D.fsoverlay", "data": {"name": "TOG Corner Logo 3D", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Corner-Logo-3D.webm", "style": "top:18px;left:1500px;width:400px;height:250px;", "fit": "contain", "loop": true, "muted": true}], "id": "tog_corner_logo"}, "media": ["overlays/TOG-Corner-Logo-3D.webm"]}, {"kind": "overlay", "file": "TOG-Corner-Logo-Static.fsoverlay", "data": {"name": "TOG Corner Logo (Static)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Corner-Logo.png", "style": "top:18px;left:1500px;width:400px;height:250px;", "fit": "contain", "loop": true, "muted": true}], "id": "tog_corner_logo_static"}, "media": ["overlays/TOG-Corner-Logo.png"]}, {"kind": "overlay", "file": "TOG-Lower-Third.fsoverlay", "data": {"name": "TOG Lower Third", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Lower-Third-3D.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "contain", "loop": true, "muted": true}, {"style": "top:828px;left:420px;width:880px;height:84px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "Speaker Name", "style": "font-family: Arial Black;font-size: 54px;color: #ffffff;text-shadow: 3px 3px 10px rgb(0 0 0 / 85%);"}]}], "textFit": "shrinkToFit"}, {"style": "top:922px;left:420px;width:760px;height:62px;", "align": "align-items: center; justify-content: center;", "lines": [{"align": "text-align: left;", "text": [{"value": "Title • Ministry", "style": "font-family: Arial;font-size: 36px;font-weight: bold;color: #f3c44a;"}]}], "textFit": "shrinkToFit"}], "id": "tog_lower_third"}, "media": ["overlays/TOG-Lower-Third-3D.webm"]}, {"kind": "overlay", "file": "TOG-Intro-Sting.fsoverlay", "data": {"name": "TOG Intro Sting", "color": "#f3c44a", "category": null, "displayDuration": 7, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Intro-Sting.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "contain", "loop": false, "muted": true}], "id": "tog_intro_sting"}, "media": ["overlays/TOG-Intro-Sting.webm"]}, {"kind": "overlay", "file": "TOG-Transition-Sting.fsoverlay", "data": {"name": "TOG Transition Sting", "color": "#f3c44a", "category": null, "displayDuration": 2.5, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Transition-Sting.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "contain", "loop": false, "muted": true}], "id": "tog_transition_sting"}, "media": ["overlays/TOG-Transition-Sting.webm"]}, {"kind": "overlay", "file": "TOG-Frame-Full-Camera-Frame-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Full Camera Frame (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-076-Full-Camera-Frame.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_full_bold"}, "media": ["frames/bold/TOG-Frame-076-Full-Camera-Frame.png"]}, {"kind": "overlay", "file": "TOG-Frame-Full-Camera-Frame-Flat.fsoverlay", "data": {"name": "TOG Frame – Full Camera Frame (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-076-Full-Camera-Frame.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_full_flat"}, "media": ["frames/flat/TOG-Frame-076-Full-Camera-Frame.png"]}, {"kind": "overlay", "file": "TOG-Frame-Picture-in-Picture-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Picture-in-Picture (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-080-Picture-in-Picture.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_pip_bold"}, "media": ["frames/bold/TOG-Frame-080-Picture-in-Picture.png"]}, {"kind": "overlay", "file": "TOG-Frame-Picture-in-Picture-Flat.fsoverlay", "data": {"name": "TOG Frame – Picture-in-Picture (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-080-Picture-in-Picture.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_pip_flat"}, "media": ["frames/flat/TOG-Frame-080-Picture-in-Picture.png"]}, {"kind": "overlay", "file": "TOG-Frame-Dual-Camera-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Dual Camera (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-081-Dual-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_dual_bold"}, "media": ["frames/bold/TOG-Frame-081-Dual-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Dual-Camera-Flat.fsoverlay", "data": {"name": "TOG Frame – Dual Camera (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-081-Dual-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_dual_flat"}, "media": ["frames/flat/TOG-Frame-081-Dual-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Split-Screen-Camera-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Split-Screen Camera (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-083-Split-Screen-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_split_bold"}, "media": ["frames/bold/TOG-Frame-083-Split-Screen-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Split-Screen-Camera-Flat.fsoverlay", "data": {"name": "TOG Frame – Split-Screen Camera (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-083-Split-Screen-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_split_flat"}, "media": ["frames/flat/TOG-Frame-083-Split-Screen-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Triple-Camera-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Triple Camera (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-082-Triple-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_triple_bold"}, "media": ["frames/bold/TOG-Frame-082-Triple-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Triple-Camera-Flat.fsoverlay", "data": {"name": "TOG Frame – Triple Camera (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-082-Triple-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_triple_flat"}, "media": ["frames/flat/TOG-Frame-082-Triple-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Quad-Multi-Camera-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Quad Multi-Camera (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-239-Quad-Multi-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_quad_bold"}, "media": ["frames/bold/TOG-Frame-239-Quad-Multi-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Quad-Multi-Camera-Flat.fsoverlay", "data": {"name": "TOG Frame – Quad Multi-Camera (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-239-Quad-Multi-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_quad_flat"}, "media": ["frames/flat/TOG-Frame-239-Quad-Multi-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Scripture-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Camera + Scripture (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-086-Camera-Scripture.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camScripture_bold"}, "media": ["frames/bold/TOG-Frame-086-Camera-Scripture.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Scripture-Flat.fsoverlay", "data": {"name": "TOG Frame – Camera + Scripture (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-086-Camera-Scripture.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camScripture_flat"}, "media": ["frames/flat/TOG-Frame-086-Camera-Scripture.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Lyrics-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Camera + Lyrics (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-087-Camera-Lyrics.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camLyrics_bold"}, "media": ["frames/bold/TOG-Frame-087-Camera-Lyrics.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Lyrics-Flat.fsoverlay", "data": {"name": "TOG Frame – Camera + Lyrics (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-087-Camera-Lyrics.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camLyrics_flat"}, "media": ["frames/flat/TOG-Frame-087-Camera-Lyrics.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Presentation-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Camera + Presentation (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-088-Camera-Presentation.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camPresentation_bold"}, "media": ["frames/bold/TOG-Frame-088-Camera-Presentation.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Presentation-Flat.fsoverlay", "data": {"name": "TOG Frame – Camera + Presentation (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-088-Camera-Presentation.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camPresentation_flat"}, "media": ["frames/flat/TOG-Frame-088-Camera-Presentation.png"]}, {"kind": "overlay", "file": "TOG-Frame-Interview-Testimony-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Interview / Testimony (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-089-Interview-Testimony.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_interview_bold"}, "media": ["frames/bold/TOG-Frame-089-Interview-Testimony.png"]}, {"kind": "overlay", "file": "TOG-Frame-Interview-Testimony-Flat.fsoverlay", "data": {"name": "TOG Frame – Interview / Testimony (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-089-Interview-Testimony.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_interview_flat"}, "media": ["frames/flat/TOG-Frame-089-Interview-Testimony.png"]}, {"kind": "overlay", "file": "TOG-Frame-Guest-Video-Call-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Guest Video Call (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-090-Guest-Video-Call.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_videoCall_bold"}, "media": ["frames/bold/TOG-Frame-090-Guest-Video-Call.png"]}, {"kind": "overlay", "file": "TOG-Frame-Guest-Video-Call-Flat.fsoverlay", "data": {"name": "TOG Frame – Guest Video Call (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-090-Guest-Video-Call.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_videoCall_flat"}, "media": ["frames/flat/TOG-Frame-090-Guest-Video-Call.png"]}, {"kind": "overlay", "file": "TOG-Frame-Vertical-Camera-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Vertical Camera (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-084-Vertical-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_vertical_bold"}, "media": ["frames/bold/TOG-Frame-084-Vertical-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Vertical-Camera-Flat.fsoverlay", "data": {"name": "TOG Frame – Vertical Camera (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-084-Vertical-Camera.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_vertical_flat"}, "media": ["frames/flat/TOG-Frame-084-Vertical-Camera.png"]}, {"kind": "overlay", "file": "TOG-Frame-Live-Camera-Border-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Live Camera Border (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-091-Live-Camera-Border.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_border_bold"}, "media": ["frames/bold/TOG-Frame-091-Live-Camera-Border.webm"]}, {"kind": "overlay", "file": "TOG-Frame-Live-Camera-Border-Flat.fsoverlay", "data": {"name": "TOG Frame – Live Camera Border (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-091-Live-Camera-Border.webm", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_border_flat"}, "media": ["frames/flat/TOG-Frame-091-Live-Camera-Border.webm"]}, {"kind": "overlay", "file": "TOG-Frame-Transparent-Camera-Frame-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Transparent Camera Frame (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-092-Transparent-Camera-Frame.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_corners_bold"}, "media": ["frames/bold/TOG-Frame-092-Transparent-Camera-Frame.png"]}, {"kind": "overlay", "file": "TOG-Frame-Transparent-Camera-Frame-Flat.fsoverlay", "data": {"name": "TOG Frame – Transparent Camera Frame (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-092-Transparent-Camera-Frame.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_corners_flat"}, "media": ["frames/flat/TOG-Frame-092-Transparent-Camera-Frame.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Announcement-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Camera + Announcement (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-240-Camera-Announcement.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camAnnouncement_bold"}, "media": ["frames/bold/TOG-Frame-240-Camera-Announcement.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Announcement-Flat.fsoverlay", "data": {"name": "TOG Frame – Camera + Announcement (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-240-Camera-Announcement.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camAnnouncement_flat"}, "media": ["frames/flat/TOG-Frame-240-Camera-Announcement.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Countdown-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Camera + Countdown (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-241-Camera-Countdown.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camCountdown_bold"}, "media": ["frames/bold/TOG-Frame-241-Camera-Countdown.png"]}, {"kind": "overlay", "file": "TOG-Frame-Camera-Countdown-Flat.fsoverlay", "data": {"name": "TOG Frame – Camera + Countdown (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-241-Camera-Countdown.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camCountdown_flat"}, "media": ["frames/flat/TOG-Frame-241-Camera-Countdown.png"]}, {"kind": "overlay", "file": "TOG-Frame-Multi-Camera-ID-Bold-3D.fsoverlay", "data": {"name": "TOG Frame – Multi-Camera ID (Bold 3D)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-093-Multi-Camera-ID.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camLabels_bold"}, "media": ["frames/bold/TOG-Frame-093-Multi-Camera-ID.png"]}, {"kind": "overlay", "file": "TOG-Frame-Multi-Camera-ID-Flat.fsoverlay", "data": {"name": "TOG Frame – Multi-Camera ID (Flat)", "color": "#f3c44a", "category": null, "items": [{"type": "media", "src": "/ThroneOfGrace-FreeShow/media/TOG-Frame-093-Multi-Camera-ID.png", "style": "top:0px;left:0px;width:1920px;height:1080px;", "fit": "fill", "loop": true, "muted": true}], "id": "tog_frame_camLabels_flat"}, "media": ["frames/flat/TOG-Frame-093-Multi-Camera-ID.png"]}]};
 const MEDIA_SIZES = {"backgrounds/1080p/TOG-Announcement.jpg": "190 KB", "backgrounds/1080p/TOG-Lyrics.jpg": "93 KB", "backgrounds/1080p/TOG-Scripture.jpg": "103 KB", "backgrounds/1080p/TOG-Sermon.jpg": "174 KB", "backgrounds/1080p/TOG-Welcome.jpg": "303 KB", "backgrounds/4K/TOG-Announcement.jpg": "505 KB", "backgrounds/4K/TOG-Lyrics.jpg": "245 KB", "backgrounds/4K/TOG-Scripture.jpg": "267 KB", "backgrounds/4K/TOG-Sermon.jpg": "467 KB", "backgrounds/4K/TOG-Welcome.jpg": "805 KB", "backgrounds/TOG-Motion-Background-Dark.webm": "780 KB", "backgrounds/TOG-Motion-Background.webm": "1.4 MB", "overlays/TOG-Corner-Logo-3D.webm": "8.8 MB", "overlays/TOG-Corner-Logo.png": "593 KB", "overlays/TOG-Intro-Sting.webm": "4.4 MB", "overlays/TOG-Logo-Transparent.png": "1.8 MB", "overlays/TOG-Lower-Third-3D.webm": "1.6 MB", "overlays/TOG-Lower-Third.png": "437 KB", "overlays/TOG-Transition-Sting.webm": "1.2 MB"};
 const SAMPLE = {
   "{scripture_reference}": "John 3:16", "{scripture_name}": "King James Version", "{scripture_number} ": "16 ",
@@ -281,7 +305,7 @@ function card(it, grid, checker) {
   requestAnimationFrame(() => { scaleStages(); fitText(st); });
 }
 const ovGrid = $("#overlay-grid"), tGrid = $("#template-grid");
-MANIFEST.items.filter((i) => i.kind === "overlay").forEach((i) => card(i, ovGrid, true));
+MANIFEST.items.filter((i) => i.kind === "overlay" && !String(i.data.id).startsWith("tog_frame_")).forEach((i) => card(i, ovGrid, true));
 MANIFEST.items.filter((i) => i.kind === "template").forEach((i) => card(i, tGrid, false));
 document.querySelectorAll("#ovbg button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("#ovbg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -303,6 +327,805 @@ Object.entries(MEDIA_SIZES).forEach(([p, size]) => {
   const use = USE[name] || (p.includes("/4K/") ? "Still background, 3840×2160" : "Still background, 1920×1080");
   tb.insertAdjacentHTML("beforeend", `<tr><td><a href="media/${p}" download>${p}</a></td><td>${use}</td><td>${size}</td></tr>`);
 });
+
+// ---- camera frames ----
+const FRAMES = [
+ {
+  "preset": "full",
+  "key": "frame.full",
+  "name": "Full Camera Frame",
+  "nums": [
+   76
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 28,
+    "y": 28,
+    "w": 1864,
+    "h": 1024,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 28,
+   "gap": 24,
+   "showLabels": false,
+   "label1": "Live",
+   "src1": "cam1",
+   "logo": true
+  }
+ },
+ {
+  "preset": "pip",
+  "key": "frame.pip",
+  "name": "Picture-in-Picture",
+  "nums": [
+   80
+  ],
+  "outline": "frame",
+  "backdrop": false,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080,
+    "n": 1,
+    "source": "cam1",
+    "label": "Main",
+    "plain": true
+   },
+   {
+    "x": 1342,
+    "y": 738,
+    "w": 538,
+    "h": 302,
+    "n": 2,
+    "source": "cam2",
+    "label": "Camera 2"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Main",
+   "src1": "cam1",
+   "label2": "Camera 2",
+   "src2": "cam2",
+   "size": 28,
+   "corner": "br"
+  }
+ },
+ {
+  "preset": "dual",
+  "key": "frame.dual",
+  "name": "Dual Camera",
+  "nums": [
+   81
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 285,
+    "w": 908,
+    "h": 511,
+    "n": 1,
+    "source": "cam1",
+    "label": "Pulpit"
+   },
+   {
+    "x": 972,
+    "y": 285,
+    "w": 908,
+    "h": 511,
+    "n": 2,
+    "source": "cam2",
+    "label": "Choir"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Pulpit",
+   "src1": "cam1",
+   "label2": "Choir",
+   "src2": "cam2"
+  }
+ },
+ {
+  "preset": "split",
+  "key": "frame.split",
+  "name": "Split-Screen Camera",
+  "nums": [
+   83
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1090,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Main camera"
+   },
+   {
+    "x": 1154,
+    "y": 40,
+    "w": 726,
+    "h": 1000,
+    "n": 2,
+    "source": "cam2",
+    "label": "Wide shot"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Main camera",
+   "src1": "cam1",
+   "label2": "Wide shot",
+   "src2": "cam2",
+   "ratio": 60
+  }
+ },
+ {
+  "preset": "triple",
+  "key": "frame.triple",
+  "name": "Triple Camera",
+  "nums": [
+   82
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 196,
+    "w": 1225,
+    "h": 689,
+    "n": 1,
+    "source": "cam1",
+    "label": "Pulpit"
+   },
+   {
+    "x": 1289,
+    "y": 196,
+    "w": 591,
+    "h": 333,
+    "n": 2,
+    "source": "cam2",
+    "label": "Choir"
+   },
+   {
+    "x": 1289,
+    "y": 552,
+    "w": 591,
+    "h": 333,
+    "n": 3,
+    "source": "cam3",
+    "label": "Congregation"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Pulpit",
+   "src1": "cam1",
+   "label2": "Choir",
+   "src2": "cam2",
+   "label3": "Congregation",
+   "src3": "cam3"
+  }
+ },
+ {
+  "preset": "quad",
+  "key": "frame.quad",
+  "name": "Quad Multi-Camera",
+  "nums": [
+   239
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 80,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 1,
+    "source": "cam1",
+    "label": "Camera 1"
+   },
+   {
+    "x": 972,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 2,
+    "source": "cam2",
+    "label": "Camera 2"
+   },
+   {
+    "x": 80,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 3,
+    "source": "cam3",
+    "label": "Camera 3"
+   },
+   {
+    "x": 972,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 4,
+    "source": "cam4",
+    "label": "Camera 4"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Camera 1",
+   "src1": "cam1",
+   "label2": "Camera 2",
+   "src2": "cam2",
+   "label3": "Camera 3",
+   "src3": "cam3",
+   "label4": "Camera 4",
+   "src4": "cam4"
+  }
+ },
+ {
+  "preset": "camScripture",
+  "key": "frame.camScripture",
+  "name": "Camera + Scripture",
+  "nums": [
+   86,
+   26
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 999,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1063,
+    "y": 40,
+    "w": 817,
+    "h": 1000,
+    "kind": "scripture"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Live",
+   "src1": "cam1",
+   "reference": "",
+   "translation": "KJV",
+   "text": "",
+   "page": 0,
+   "side": "left",
+   "ratio": 55
+  }
+ },
+ {
+  "preset": "camLyrics",
+  "key": "frame.camLyrics",
+  "name": "Camera + Lyrics",
+  "nums": [
+   87
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1840,
+    "h": 683,
+    "n": 1,
+    "source": "cam1",
+    "label": "Worship"
+   }
+  ],
+  "panels": [
+   {
+    "x": 40,
+    "y": 747,
+    "w": 1840,
+    "h": 293,
+    "kind": "lyrics"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Worship",
+   "src1": "cam1",
+   "text": "",
+   "line": 0,
+   "ratio": 70
+  }
+ },
+ {
+  "preset": "camPresentation",
+  "key": "frame.camPresentation",
+  "name": "Camera + Presentation",
+  "nums": [
+   88
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 196,
+    "w": 1225,
+    "h": 689,
+    "n": 1,
+    "source": "slides",
+    "label": "Slides"
+   },
+   {
+    "x": 1289,
+    "y": 196,
+    "w": 591,
+    "h": 333,
+    "n": 2,
+    "source": "cam1",
+    "label": "Speaker"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1289,
+    "y": 553,
+    "w": 591,
+    "h": 332,
+    "kind": "caption"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Slides",
+   "src1": "slides",
+   "label2": "Speaker",
+   "src2": "cam1",
+   "caption": ""
+  }
+ },
+ {
+  "preset": "interview",
+  "key": "frame.interview",
+  "name": "Interview / Testimony",
+  "nums": [
+   89
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 215,
+    "w": 908,
+    "h": 511,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   },
+   {
+    "x": 972,
+    "y": 215,
+    "w": 908,
+    "h": 511,
+    "n": 2,
+    "source": "cam2",
+    "label": ""
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1",
+   "label2": "",
+   "src2": "cam2",
+   "name1": "",
+   "title1": "",
+   "name2": "",
+   "title2": ""
+  }
+ },
+ {
+  "preset": "videoCall",
+  "key": "frame.videoCall",
+  "name": "Guest Video Call",
+  "nums": [
+   90
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 196,
+    "w": 1225,
+    "h": 689,
+    "n": 1,
+    "source": "guest",
+    "label": "Guest"
+   },
+   {
+    "x": 1289,
+    "y": 196,
+    "w": 591,
+    "h": 333,
+    "n": 2,
+    "source": "cam1",
+    "label": "Throne of Grace"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1289,
+    "y": 553,
+    "w": 591,
+    "h": 332,
+    "kind": "guest"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Guest",
+   "src1": "guest",
+   "label2": "Throne of Grace",
+   "src2": "cam1",
+   "guestName": "",
+   "guestPlace": ""
+  }
+ },
+ {
+  "preset": "vertical",
+  "key": "frame.vertical",
+  "name": "Vertical Camera (9:16)",
+  "nums": [
+   84,
+   85
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 679,
+    "y": 40,
+    "w": 563,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   }
+  ],
+  "panels": [
+   {
+    "x": 1265,
+    "y": 840,
+    "w": 615,
+    "h": 200,
+    "kind": "caption"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1",
+   "caption": ""
+  }
+ },
+ {
+  "preset": "border",
+  "key": "frame.border",
+  "name": "Live Camera Border",
+  "nums": [
+   91
+  ],
+  "outline": "animated",
+  "backdrop": false,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 18,
+    "y": 18,
+    "w": 1884,
+    "h": 1044,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 18,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1"
+  }
+ },
+ {
+  "preset": "corners",
+  "key": "frame.corners",
+  "name": "Transparent Camera Frame (corners)",
+  "nums": [
+   92
+  ],
+  "outline": "corners",
+  "backdrop": false,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 48,
+    "y": 48,
+    "w": 1824,
+    "h": 984,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 48,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1"
+  }
+ },
+ {
+  "preset": "camAnnouncement",
+  "key": "frame.camAnnouncement",
+  "name": "Camera + Announcement",
+  "nums": [
+   240
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1053,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1117,
+    "y": 40,
+    "w": 763,
+    "h": 1000,
+    "kind": "announcement"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Live",
+   "src1": "cam1",
+   "kicker": "Announcement",
+   "heading": "",
+   "body": "",
+   "when": "",
+   "side": "left",
+   "ratio": 58
+  }
+ },
+ {
+  "preset": "camCountdown",
+  "key": "frame.camCountdown",
+  "name": "Camera + Countdown",
+  "nums": [
+   241
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1126,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1190,
+    "y": 40,
+    "w": 690,
+    "h": 1000,
+    "kind": "countdown"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Live",
+   "src1": "cam1",
+   "label": "Service starts in",
+   "target": "",
+   "side": "left",
+   "ratio": 62
+  }
+ },
+ {
+  "preset": "camLabels",
+  "key": "frame.camLabels",
+  "name": "Multi-Camera ID (labels only)",
+  "nums": [
+   93
+  ],
+  "outline": "none",
+  "backdrop": false,
+  "labelsOnly": true,
+  "holes": [
+   {
+    "x": 80,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 1,
+    "source": "cam1",
+    "label": "CAM 1"
+   },
+   {
+    "x": 972,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 2,
+    "source": "cam2",
+    "label": "CAM 2"
+   },
+   {
+    "x": 80,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 3,
+    "source": "cam3",
+    "label": "CAM 3"
+   },
+   {
+    "x": 972,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 4,
+    "source": "cam4",
+    "label": "CAM 4"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "CAM 1",
+   "src1": "cam1",
+   "label2": "CAM 2",
+   "src2": "cam2",
+   "label3": "CAM 3",
+   "src3": "cam3",
+   "label4": "CAM 4",
+   "src4": "cam4",
+   "layout": "quad"
+  }
+ }
+]
+;
+const fbase = (f) => "TOG-Frame-" + String(f.nums[0]).padStart(3, "0") + "-" + f.name.replace(/\(.*?\)/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const fslug = (f, look) => ("TOG Frame – " + f.name.replace(/\s*\(.*?\)/g, "") + " (" + (look === "bold" ? "Bold 3D" : "Flat") + ")").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".fsoverlay";
+const SRCNAME = { cam1: "Camera 1", cam2: "Camera 2", cam3: "Camera 3", cam4: "Camera 4", slides: "Slides", guest: "Guest" };
+function drawFrames(look) {
+  const g = $("#frame-grid");
+  g.innerHTML = "";
+  for (const f of FRAMES) {
+    const ext = f.preset === "border" ? ".webm" : ".png";
+    const src = "media/frames/" + look + "/" + fbase(f) + ext;
+    const art = ext === ".webm" ? `<video class="bgmedia" src="${src}" autoplay muted loop playsinline></video>` : `<img class="bgmedia" src="${src}" alt="">`;
+    const holes = f.holes.filter((h) => h.source !== "none").map((h) => `${h.n}. ${SRCNAME[h.source] || h.source}: X ${h.x} Y ${h.y} · ${h.w}×${h.h}`).join("<br>");
+    g.insertAdjacentHTML("beforeend", `<article class="card"><div class="screen"><img class="bgmedia" src="media/camera-sample.jpg" alt="">${art}</div>
+      <div class="body"><span class="tag">#${f.nums.join(" / #")} · ${look === "bold" ? "Bold 3D" : "Flat"}</span><h3>${f.name}</h3><p class="holes">${holes}</p>
+      <div class="actions"><a class="btn line small" href="${src}" download>⬇ ${ext.slice(1).toUpperCase()}</a><a class="btn line small" href="downloads/frames/${fslug(f, look)}" download>⬇ fsoverlay</a></div></div></article>`);
+  }
+  g.querySelectorAll("video").forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+}
+drawFrames("bold");
+document.querySelectorAll("#frlook button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#frlook button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  drawFrames(b.dataset.look);
+}));
 addEventListener("resize", scaleStages);
 // script-created videos don't always honour autoplay; start them explicitly (muted, so browsers allow it)
 document.querySelectorAll("video").forEach((v) => { v.muted = true; v.loop = true; v.play().catch(() => {}); });

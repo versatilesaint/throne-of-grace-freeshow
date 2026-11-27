@@ -25,10 +25,13 @@ OBS > Scene Collection > Import
   (or the Mac one), tick it, click Import.
 Then choose it from Scene Collection > Throne of Grace.
 
-4. CONNECT YOUR CAMERA (once)
------------------------------
-In "TOG • Live", double-click "Camera" and pick your camera or capture card.
-The Sermon scene uses the same camera automatically.
+4. CONNECT YOUR CAMERAS (once)
+------------------------------
+Double-click "Camera 1" (in "TOG • Live") and pick your main camera. Do the same for
+"Camera 2", "Camera 3", "Camera 4", "Slides" and "Guest" if you have them (any scene that
+uses them, e.g. "TOG Frame • Quad Multi-Camera"). Every scene shares the same cameras.
+These names match the broadcast control page (Settings > Camera frames in OBS), so its
+automatic camera placement works with this collection as it is.
 
 5. SET YOUR SERVICE TIMES (once)
 --------------------------------
@@ -48,6 +51,11 @@ TOG • Sermon Title      Sermon title card (double-click the texts to edit).
 TOG • Announcements     Announcement card (double-click the texts to edit).
 TOG • Be Right Back     Dark motion background with the logo.
 TOG • Ending            "Thank you for worshipping with us" over the Welcome slide.
+TOG Frame • …           17 camera frames (Full, Picture-in-Picture, Dual, Split, Triple, Quad,
+                        Camera + Scripture / Lyrics / Presentation / Announcement / Countdown,
+                        Interview, Guest Video Call, Vertical, Live Border, Corners, Multi-Camera ID).
+                        Cameras are already placed under the windows; labels and text are
+                        editable. The Flat look of each frame is in media/frames/flat.
 [Overlay] Lower Third   Edit the speaker name and title HERE. It updates in every scene.
 [Overlay] Corner Logo   The 3D logo used in every scene.
 

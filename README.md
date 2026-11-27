@@ -19,6 +19,18 @@
 | TOG Scripture / – Motion / – Livestream | Scripture templates | Use FreeShow's `{scripture_text}` and `{scripture_reference}` values. |
 | TOG Announcement, TOG Sermon, TOG Welcome | Presentation templates | Branded title cards. |
 
+## Camera frames
+
+17 camera layouts (#76–93, #239–241) in two looks, Bold 3D and Flat: `docs/media/frames/`, all of them in
+`docs/downloads/Throne-of-Grace-Camera-Frames.zip`, FreeShow overlays in `docs/downloads/frames/`, and a ready
+`TOG Frame • …` scene for each in the OBS collection. They are rendered from the broadcast studio's own renderer
+(`adminTHRONEOFGRACE/tog-broadcast`, `packages/core/frames.ts`), so the windows match the live control page exactly:
+
+```bash
+bun tools/export_frame_geometry.ts ../tog-broadcast > frames/frames.json
+node tools/render_frames.mjs http://127.0.0.1:8787     # with tog-broadcast running under `wrangler dev`
+```
+
 ## OBS livestream kit
 
 `docs/downloads/Throne-of-Grace-OBS-Kit.zip` contains a ready-made OBS scene collection (Windows and Mac versions) with 8 scenes, the brand stinger set as the scene transition, nested corner-logo and lower-third overlays, and a browser-source countdown (`obs/countdown.html`; edit the service times at the top). Unzip it to `C:\ThroneOfGrace` or `/Users/Shared/ThroneOfGrace`, then use **Scene Collection → Import**. Full steps are in `obs/OBS-README.txt`.

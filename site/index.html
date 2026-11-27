@@ -61,6 +61,8 @@
   .bgswitch{display:flex;gap:6px;flex-wrap:wrap}
   .bgswitch button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
   .bgswitch button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+  .row-wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .holes{font:600 12px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);margin:0}
   .obs-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
   @media (max-width:820px){ .obs-hero{grid-template-columns:1fr} }
   @media (max-width:420px){ .grid{grid-template-columns:1fr} }
@@ -74,6 +76,7 @@
     <p class="sub">3D animated overlays, motion backgrounds and ready-to-import templates for the projection screen (FreeShow) and the livestream (OBS). It all runs offline on Windows or Mac.</p>
     <div class="cta">
       <a class="btn gold" href="downloads/Throne-of-Grace-FreeShow-Kit.zip" download>⬇ Download full offline kit</a>
+      <a class="btn ghost" href="#frames">Camera frames</a>
       <a class="btn ghost" href="#obs">OBS kit</a>
       <a class="btn ghost" href="#setup">FreeShow setup guide</a>
     </div>
@@ -97,6 +100,27 @@
     <h2>Templates</h2>
     <p>Each template includes its background. The text shown here is sample text: FreeShow fills in your own lyrics, Scripture or announcement text.</p>
     <div class="grid" id="template-grid"></div>
+  </section>
+
+  <section id="frames">
+    <h2>Camera frames</h2>
+    <p>17 camera layouts with see-through windows: one camera, picture-in-picture, two, three or four cameras, split screen, camera with Scripture, lyrics, slides, an announcement or a countdown, interviews, video-call guests and more. Each comes in two looks. The cameras stay in OBS, under the windows. The same frames are live templates on the <a href="https://broadcast.rccgthroneofgracehessleuk.org/control" target="_blank" rel="noopener">broadcast control page</a> (Templates › 6. Camera overlays), where they are resizable and can move the OBS cameras for you.</p>
+    <div class="row-wrap">
+      <div class="bgswitch" id="frlook" role="group" aria-label="Frame look">
+        <button data-look="bold" aria-pressed="true">Bold 3D</button>
+        <button data-look="flat" aria-pressed="false">Flat</button>
+      </div>
+      <a class="btn gold small" href="downloads/Throne-of-Grace-Camera-Frames.zip" download>⬇ All camera frames (zip)</a>
+    </div>
+    <div style="height:14px"></div>
+    <div class="grid" id="frame-grid"></div>
+    <div style="height:18px"></div>
+    <ol class="steps">
+      <li><b>OBS:</b> the OBS kit already has a scene for every frame (<em>TOG Frame • …</em>) with Camera 1–4, Slides and Guest placed under the windows. Double-click each camera once to pick the device. Window labels and panel text are ordinary OBS text sources you can double-click to edit.</li>
+      <li><b>By hand:</b> add the frame PNG (or the border WebM) as an Image or Media source above your cameras. Each card lists the window positions; in OBS use <em>Edit Transform</em>: Position X/Y, Bounding Box <em>Scale to outer bounds</em> with the window's width and height, and tick <em>Crop to Bounding Box</em>.</li>
+      <li><b>FreeShow:</b> import the frame's <code>.fsoverlay</code> (File › Import › More options › Overlay) to put it over a FreeShow camera or video slide.</li>
+      <li><b>Live (recommended for services):</b> on the control page choose the frame, change labels, sizes and look, and switch on <em>Settings › Camera frames in OBS › Automatic placement</em>. The FreeShow link then moves the OBS cameras under the windows as you switch frames.</li>
+    </ol>
   </section>
 
   <section id="obs">
@@ -281,7 +305,7 @@ function card(it, grid, checker) {
   requestAnimationFrame(() => { scaleStages(); fitText(st); });
 }
 const ovGrid = $("#overlay-grid"), tGrid = $("#template-grid");
-MANIFEST.items.filter((i) => i.kind === "overlay").forEach((i) => card(i, ovGrid, true));
+MANIFEST.items.filter((i) => i.kind === "overlay" && !String(i.data.id).startsWith("tog_frame_")).forEach((i) => card(i, ovGrid, true));
 MANIFEST.items.filter((i) => i.kind === "template").forEach((i) => card(i, tGrid, false));
 document.querySelectorAll("#ovbg button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("#ovbg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -303,6 +327,31 @@ Object.entries(MEDIA_SIZES).forEach(([p, size]) => {
   const use = USE[name] || (p.includes("/4K/") ? "Still background, 3840×2160" : "Still background, 1920×1080");
   tb.insertAdjacentHTML("beforeend", `<tr><td><a href="media/${p}" download>${p}</a></td><td>${use}</td><td>${size}</td></tr>`);
 });
+
+// ---- camera frames ----
+const FRAMES = /*FRAMES*/[];
+const fbase = (f) => "TOG-Frame-" + String(f.nums[0]).padStart(3, "0") + "-" + f.name.replace(/\(.*?\)/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const fslug = (f, look) => ("TOG Frame – " + f.name.replace(/\s*\(.*?\)/g, "") + " (" + (look === "bold" ? "Bold 3D" : "Flat") + ")").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".fsoverlay";
+const SRCNAME = { cam1: "Camera 1", cam2: "Camera 2", cam3: "Camera 3", cam4: "Camera 4", slides: "Slides", guest: "Guest" };
+function drawFrames(look) {
+  const g = $("#frame-grid");
+  g.innerHTML = "";
+  for (const f of FRAMES) {
+    const ext = f.preset === "border" ? ".webm" : ".png";
+    const src = "media/frames/" + look + "/" + fbase(f) + ext;
+    const art = ext === ".webm" ? `<video class="bgmedia" src="${src}" autoplay muted loop playsinline></video>` : `<img class="bgmedia" src="${src}" alt="">`;
+    const holes = f.holes.filter((h) => h.source !== "none").map((h) => `${h.n}. ${SRCNAME[h.source] || h.source}: X ${h.x} Y ${h.y} · ${h.w}×${h.h}`).join("<br>");
+    g.insertAdjacentHTML("beforeend", `<article class="card"><div class="screen"><img class="bgmedia" src="media/camera-sample.jpg" alt="">${art}</div>
+      <div class="body"><span class="tag">#${f.nums.join(" / #")} · ${look === "bold" ? "Bold 3D" : "Flat"}</span><h3>${f.name}</h3><p class="holes">${holes}</p>
+      <div class="actions"><a class="btn line small" href="${src}" download>⬇ ${ext.slice(1).toUpperCase()}</a><a class="btn line small" href="downloads/frames/${fslug(f, look)}" download>⬇ fsoverlay</a></div></div></article>`);
+  }
+  g.querySelectorAll("video").forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+}
+drawFrames("bold");
+document.querySelectorAll("#frlook button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#frlook button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  drawFrames(b.dataset.look);
+}));
 addEventListener("resize", scaleStages);
 // script-created videos don't always honour autoplay; start them explicitly (muted, so browsers allow it)
 document.querySelectorAll("video").forEach((v) => { v.muted = true; v.loop = true; v.play().catch(() => {}); });

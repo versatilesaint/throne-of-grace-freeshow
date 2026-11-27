@@ -1,0 +1,774 @@
+[
+ {
+  "preset": "full",
+  "key": "frame.full",
+  "name": "Full Camera Frame",
+  "nums": [
+   76
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 28,
+    "y": 28,
+    "w": 1864,
+    "h": 1024,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 28,
+   "gap": 24,
+   "showLabels": false,
+   "label1": "Live",
+   "src1": "cam1",
+   "logo": true
+  }
+ },
+ {
+  "preset": "pip",
+  "key": "frame.pip",
+  "name": "Picture-in-Picture",
+  "nums": [
+   80
+  ],
+  "outline": "frame",
+  "backdrop": false,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080,
+    "n": 1,
+    "source": "cam1",
+    "label": "Main",
+    "plain": true
+   },
+   {
+    "x": 1342,
+    "y": 738,
+    "w": 538,
+    "h": 302,
+    "n": 2,
+    "source": "cam2",
+    "label": "Camera 2"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Main",
+   "src1": "cam1",
+   "label2": "Camera 2",
+   "src2": "cam2",
+   "size": 28,
+   "corner": "br"
+  }
+ },
+ {
+  "preset": "dual",
+  "key": "frame.dual",
+  "name": "Dual Camera",
+  "nums": [
+   81
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 285,
+    "w": 908,
+    "h": 511,
+    "n": 1,
+    "source": "cam1",
+    "label": "Pulpit"
+   },
+   {
+    "x": 972,
+    "y": 285,
+    "w": 908,
+    "h": 511,
+    "n": 2,
+    "source": "cam2",
+    "label": "Choir"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Pulpit",
+   "src1": "cam1",
+   "label2": "Choir",
+   "src2": "cam2"
+  }
+ },
+ {
+  "preset": "split",
+  "key": "frame.split",
+  "name": "Split-Screen Camera",
+  "nums": [
+   83
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1090,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Main camera"
+   },
+   {
+    "x": 1154,
+    "y": 40,
+    "w": 726,
+    "h": 1000,
+    "n": 2,
+    "source": "cam2",
+    "label": "Wide shot"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Main camera",
+   "src1": "cam1",
+   "label2": "Wide shot",
+   "src2": "cam2",
+   "ratio": 60
+  }
+ },
+ {
+  "preset": "triple",
+  "key": "frame.triple",
+  "name": "Triple Camera",
+  "nums": [
+   82
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 196,
+    "w": 1225,
+    "h": 689,
+    "n": 1,
+    "source": "cam1",
+    "label": "Pulpit"
+   },
+   {
+    "x": 1289,
+    "y": 196,
+    "w": 591,
+    "h": 333,
+    "n": 2,
+    "source": "cam2",
+    "label": "Choir"
+   },
+   {
+    "x": 1289,
+    "y": 552,
+    "w": 591,
+    "h": 333,
+    "n": 3,
+    "source": "cam3",
+    "label": "Congregation"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Pulpit",
+   "src1": "cam1",
+   "label2": "Choir",
+   "src2": "cam2",
+   "label3": "Congregation",
+   "src3": "cam3"
+  }
+ },
+ {
+  "preset": "quad",
+  "key": "frame.quad",
+  "name": "Quad Multi-Camera",
+  "nums": [
+   239
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 80,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 1,
+    "source": "cam1",
+    "label": "Camera 1"
+   },
+   {
+    "x": 972,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 2,
+    "source": "cam2",
+    "label": "Camera 2"
+   },
+   {
+    "x": 80,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 3,
+    "source": "cam3",
+    "label": "Camera 3"
+   },
+   {
+    "x": 972,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 4,
+    "source": "cam4",
+    "label": "Camera 4"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Camera 1",
+   "src1": "cam1",
+   "label2": "Camera 2",
+   "src2": "cam2",
+   "label3": "Camera 3",
+   "src3": "cam3",
+   "label4": "Camera 4",
+   "src4": "cam4"
+  }
+ },
+ {
+  "preset": "camScripture",
+  "key": "frame.camScripture",
+  "name": "Camera + Scripture",
+  "nums": [
+   86,
+   26
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 999,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1063,
+    "y": 40,
+    "w": 817,
+    "h": 1000,
+    "kind": "scripture"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Live",
+   "src1": "cam1",
+   "reference": "",
+   "translation": "KJV",
+   "text": "",
+   "page": 0,
+   "side": "left",
+   "ratio": 55
+  }
+ },
+ {
+  "preset": "camLyrics",
+  "key": "frame.camLyrics",
+  "name": "Camera + Lyrics",
+  "nums": [
+   87
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1840,
+    "h": 683,
+    "n": 1,
+    "source": "cam1",
+    "label": "Worship"
+   }
+  ],
+  "panels": [
+   {
+    "x": 40,
+    "y": 747,
+    "w": 1840,
+    "h": 293,
+    "kind": "lyrics"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Worship",
+   "src1": "cam1",
+   "text": "",
+   "line": 0,
+   "ratio": 70
+  }
+ },
+ {
+  "preset": "camPresentation",
+  "key": "frame.camPresentation",
+  "name": "Camera + Presentation",
+  "nums": [
+   88
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 196,
+    "w": 1225,
+    "h": 689,
+    "n": 1,
+    "source": "slides",
+    "label": "Slides"
+   },
+   {
+    "x": 1289,
+    "y": 196,
+    "w": 591,
+    "h": 333,
+    "n": 2,
+    "source": "cam1",
+    "label": "Speaker"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1289,
+    "y": 553,
+    "w": 591,
+    "h": 332,
+    "kind": "caption"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Slides",
+   "src1": "slides",
+   "label2": "Speaker",
+   "src2": "cam1",
+   "caption": ""
+  }
+ },
+ {
+  "preset": "interview",
+  "key": "frame.interview",
+  "name": "Interview / Testimony",
+  "nums": [
+   89
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 215,
+    "w": 908,
+    "h": 511,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   },
+   {
+    "x": 972,
+    "y": 215,
+    "w": 908,
+    "h": 511,
+    "n": 2,
+    "source": "cam2",
+    "label": ""
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1",
+   "label2": "",
+   "src2": "cam2",
+   "name1": "",
+   "title1": "",
+   "name2": "",
+   "title2": ""
+  }
+ },
+ {
+  "preset": "videoCall",
+  "key": "frame.videoCall",
+  "name": "Guest Video Call",
+  "nums": [
+   90
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 196,
+    "w": 1225,
+    "h": 689,
+    "n": 1,
+    "source": "guest",
+    "label": "Guest"
+   },
+   {
+    "x": 1289,
+    "y": 196,
+    "w": 591,
+    "h": 333,
+    "n": 2,
+    "source": "cam1",
+    "label": "Throne of Grace"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1289,
+    "y": 553,
+    "w": 591,
+    "h": 332,
+    "kind": "guest"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Guest",
+   "src1": "guest",
+   "label2": "Throne of Grace",
+   "src2": "cam1",
+   "guestName": "",
+   "guestPlace": ""
+  }
+ },
+ {
+  "preset": "vertical",
+  "key": "frame.vertical",
+  "name": "Vertical Camera (9:16)",
+  "nums": [
+   84,
+   85
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 679,
+    "y": 40,
+    "w": 563,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   }
+  ],
+  "panels": [
+   {
+    "x": 1265,
+    "y": 840,
+    "w": 615,
+    "h": 200,
+    "kind": "caption"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1",
+   "caption": ""
+  }
+ },
+ {
+  "preset": "border",
+  "key": "frame.border",
+  "name": "Live Camera Border",
+  "nums": [
+   91
+  ],
+  "outline": "animated",
+  "backdrop": false,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 18,
+    "y": 18,
+    "w": 1884,
+    "h": 1044,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 18,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1"
+  }
+ },
+ {
+  "preset": "corners",
+  "key": "frame.corners",
+  "name": "Transparent Camera Frame (corners)",
+  "nums": [
+   92
+  ],
+  "outline": "corners",
+  "backdrop": false,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 48,
+    "y": 48,
+    "w": 1824,
+    "h": 984,
+    "n": 1,
+    "source": "cam1",
+    "label": ""
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 48,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "",
+   "src1": "cam1"
+  }
+ },
+ {
+  "preset": "camAnnouncement",
+  "key": "frame.camAnnouncement",
+  "name": "Camera + Announcement",
+  "nums": [
+   240
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1053,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1117,
+    "y": 40,
+    "w": 763,
+    "h": 1000,
+    "kind": "announcement"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Live",
+   "src1": "cam1",
+   "kicker": "Announcement",
+   "heading": "",
+   "body": "",
+   "when": "",
+   "side": "left",
+   "ratio": 58
+  }
+ },
+ {
+  "preset": "camCountdown",
+  "key": "frame.camCountdown",
+  "name": "Camera + Countdown",
+  "nums": [
+   241
+  ],
+  "outline": "frame",
+  "backdrop": true,
+  "labelsOnly": false,
+  "holes": [
+   {
+    "x": 40,
+    "y": 40,
+    "w": 1126,
+    "h": 1000,
+    "n": 1,
+    "source": "cam1",
+    "label": "Live"
+   }
+  ],
+  "panels": [
+   {
+    "x": 1190,
+    "y": 40,
+    "w": 690,
+    "h": 1000,
+    "kind": "countdown"
+   }
+  ],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "Live",
+   "src1": "cam1",
+   "label": "Service starts in",
+   "target": "",
+   "side": "left",
+   "ratio": 62
+  }
+ },
+ {
+  "preset": "camLabels",
+  "key": "frame.camLabels",
+  "name": "Multi-Camera ID (labels only)",
+  "nums": [
+   93
+  ],
+  "outline": "none",
+  "backdrop": false,
+  "labelsOnly": true,
+  "holes": [
+   {
+    "x": 80,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 1,
+    "source": "cam1",
+    "label": "CAM 1"
+   },
+   {
+    "x": 972,
+    "y": 40,
+    "w": 868,
+    "h": 488,
+    "n": 2,
+    "source": "cam2",
+    "label": "CAM 2"
+   },
+   {
+    "x": 80,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 3,
+    "source": "cam3",
+    "label": "CAM 3"
+   },
+   {
+    "x": 972,
+    "y": 552,
+    "w": 868,
+    "h": 488,
+    "n": 4,
+    "source": "cam4",
+    "label": "CAM 4"
+   }
+  ],
+  "panels": [],
+  "defaults": {
+   "style": "bold",
+   "margin": 40,
+   "gap": 24,
+   "showLabels": true,
+   "label1": "CAM 1",
+   "src1": "cam1",
+   "label2": "CAM 2",
+   "src2": "cam2",
+   "label3": "CAM 3",
+   "src3": "cam3",
+   "label4": "CAM 4",
+   "src4": "cam4",
+   "layout": "quad"
+  }
+ }
+]
