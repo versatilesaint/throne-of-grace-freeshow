@@ -3,3 +3,4 @@
 .render.log
 dist/
 node_modules/
+previews/
