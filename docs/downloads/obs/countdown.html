@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Throne of Grace countdown</title>
+<!--
+  OBS Browser Source (transparent). Counts down to the next service time.
+  ── EDIT YOUR SERVICE TIMES HERE ──  (24-hour clock; day 0 = Sunday … 6 = Saturday)
+-->
+<script>
+const SERVICE_TIMES = [
+  { day: 0, time: "09:00", name: "Sunday Service" },
+  { day: 3, time: "18:00", name: "Midweek Service" },
+];
+const HEADING = "SERVICE STARTS IN";
+const LIVE_TEXT = "WELCOME · WE ARE STARTING";
+</script>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:"Arial Black",Arial,sans-serif;color:#fff}
+  .wrap{position:absolute;left:0;right:0;top:600px;text-align:center}
+  .head{font-size:46px;letter-spacing:10px;color:#f3c44a;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+  .clock{display:inline-flex;gap:26px;margin-top:22px}
+  .unit{min-width:190px;padding:18px 10px 12px;border-radius:22px;
+        background:linear-gradient(180deg,#22b257 0%,#0f8a3c 40%,#063d1c 100%);
+        border-top:6px solid #f3c44a;border-bottom:6px solid #e3141b;
+        box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.35)}
+  .num{font-size:120px;line-height:1;text-shadow:0 4px 10px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+  .lbl{font:bold 22px Arial,sans-serif;letter-spacing:6px;color:#fff0b0;margin-top:6px}
+  .name{margin-top:26px;font:bold 38px Arial,sans-serif;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.8)}
+  .live{font-size:72px;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="head" id="head"></div>
+  <div class="clock" id="clock"></div>
+  <div class="name" id="name"></div>
+</div>
+<script>
+// ?t=HH:MM in the URL overrides the schedule (handy for one-off events).
+const q = new URLSearchParams(location.search).get("t");
+function nextService(now) {
+  const list = q ? [0, 1, 2, 3, 4, 5, 6].map((d) => ({ day: d, time: q, name: "" })) : SERVICE_TIMES;
+  let best = null;
+  for (const s of list) {
+    const [h, m] = s.time.split(":").map(Number);
+    const d = new Date(now);
+    d.setHours(h, m, 0, 0);
+    d.setDate(d.getDate() + ((s.day - d.getDay() + 7) % 7));
+    if (d - now < -15 * 60 * 1000) d.setDate(d.getDate() + 7); // keep "starting" up to 15 min after
+    if (!best || d < best.at) best = { at: d, name: s.name };
+  }
+  return best;
+}
+const pad = (n) => String(n).padStart(2, "0");
+const unit = (n, l) => `<div class="unit"><div class="num">${pad(n)}</div><div class="lbl">${l}</div></div>`;
+function tick() {
+  const now = new Date();
+  const s = nextService(now);
+  let diff = Math.round((s.at - now) / 1000);
+  const head = document.getElementById("head"), clock = document.getElementById("clock"), name = document.getElementById("name");
+  if (diff <= 0) {
+    head.textContent = ""; name.textContent = "";
+    clock.innerHTML = `<div class="live">${LIVE_TEXT}</div>`;
+    return;
+  }
+  const d = Math.floor(diff / 86400); diff %= 86400;
+  const h = Math.floor(diff / 3600); diff %= 3600;
+  const m = Math.floor(diff / 60), sec = diff % 60;
+  head.textContent = HEADING;
+  clock.innerHTML = (d ? unit(d, "DAYS") : "") + unit(h, "HRS") + unit(m, "MINS") + unit(sec, "SECS");
+  name.textContent = s.name;
+}
+tick();
+setInterval(tick, 250);
+</script>
+</body>
+</html>

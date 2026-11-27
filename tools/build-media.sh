@@ -18,3 +18,8 @@ $R corner-logo --alpha --out dist/overlays/TOG-Corner-Logo-3D.webm
 $R lower-third --alpha --out dist/overlays/TOG-Lower-Third-3D.webm
 $R motion-bg --crf 30 --out dist/backgrounds/TOG-Motion-Background.webm
 $R motion-bg --query v=dark --crf 30 --out dist/backgrounds/TOG-Motion-Background-Dark.webm
+# Packaging (run after rendering)
+python3 tools/build_freeshow.py
+python3 tools/verify_import.py
+python3 tools/build_obs.py
+python3 tools/build_site.py

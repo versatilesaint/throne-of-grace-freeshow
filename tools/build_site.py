@@ -28,6 +28,14 @@ subprocess.run(["convert", "-size", "1920x1080", "gradient:#3b3328-#121212", "("
                 "-draw", "ellipse 960,380 520,300 0,360", "-blur", "0x120", ")", "-composite", "-quality", "80",
                 str(DOCS / "media" / "livestream-sample.jpg")], check=True)
 
+# OBS kit: zip, the loose scene collections + countdown page, and the preview image
+OBS = DIST / "obs" / "ThroneOfGrace"
+shutil.copy2(DIST / "obs" / "Throne-of-Grace-OBS-Kit.zip", DOCS / "downloads" / "Throne-of-Grace-OBS-Kit.zip")
+(DOCS / "downloads" / "obs").mkdir()
+for f in [*OBS.glob("*.json"), OBS / "countdown.html"]:
+    shutil.copy2(f, DOCS / "downloads" / "obs" / f.name)
+shutil.copy2(ROOT / "obs" / "preview-starting-soon.jpg", DOCS / "media" / "obs-starting-soon.jpg")
+
 # FreeShow import files
 for f in sorted((DIST / "freeshow").glob("*.fs*")):
     shutil.copy2(f, DOCS / "downloads" / f.name)
@@ -57,6 +65,9 @@ with zipfile.ZipFile(kit, "w", zipfile.ZIP_STORED) as z:
         for f in sorted((DIST / sub).rglob("*")):
             if f.is_file():
                 z.write(f, base + str(f.relative_to(DIST)))
+    for f in sorted(OBS.rglob("*")):
+        if f.is_file():
+            z.write(f, base + "OBS/ThroneOfGrace/" + str(f.relative_to(OBS)))
 print("kit", kit.relative_to(ROOT), human(kit.stat().st_size))
 total = sum(f.stat().st_size for f in DOCS.rglob("*") if f.is_file())
 print("docs total", human(total))

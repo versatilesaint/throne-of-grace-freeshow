@@ -61,6 +61,8 @@
   .bgswitch{display:flex;gap:6px;flex-wrap:wrap}
   .bgswitch button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
   .bgswitch button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+  .obs-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  @media (max-width:820px){ .obs-hero{grid-template-columns:1fr} }
   @media (max-width:420px){ .grid{grid-template-columns:1fr} }
 </style>
 </head>
@@ -68,11 +70,12 @@
 <header class="hero">
   <div class="wrap">
     <video class="hero-video" src="media/overlays/TOG-Intro-Sting.webm" autoplay muted loop playsinline style="background:#04150b"></video>
-    <h1>Throne of Grace · FreeShow Kit</h1>
-    <p class="sub">3D animated overlays, motion backgrounds and ready-to-import templates for the projection screen and the livestream. It all runs offline on the projection PC (Windows or Mac).</p>
+    <h1>Throne of Grace · FreeShow &amp; OBS Kit</h1>
+    <p class="sub">3D animated overlays, motion backgrounds and ready-to-import templates for the projection screen (FreeShow) and the livestream (OBS). It all runs offline on Windows or Mac.</p>
     <div class="cta">
       <a class="btn gold" href="downloads/Throne-of-Grace-FreeShow-Kit.zip" download>⬇ Download full offline kit</a>
-      <a class="btn ghost" href="#setup">Setup guide</a>
+      <a class="btn ghost" href="#obs">OBS kit</a>
+      <a class="btn ghost" href="#setup">FreeShow setup guide</a>
     </div>
   </div>
 </header>
@@ -94,6 +97,52 @@
     <h2>Templates</h2>
     <p>Each template includes its background. The text shown here is sample text: FreeShow fills in your own lyrics, Scripture or announcement text.</p>
     <div class="grid" id="template-grid"></div>
+  </section>
+
+  <section id="obs">
+    <h2>OBS livestream kit</h2>
+    <p>The same 3D overlays in a ready-made OBS scene collection, with the brand stinger already set as the scene transition and a live countdown to the next service.</p>
+    <div class="obs-hero card">
+      <div class="screen"><img class="bgmedia" src="media/obs-starting-soon.jpg" alt="Starting Soon scene: 3D logo and countdown to service over the motion background"></div>
+      <div class="body">
+        <span class="tag">OBS Studio 30+ · Windows &amp; Mac</span>
+        <h3>Throne of Grace OBS Kit</h3>
+        <p>8 scenes, a 3D stinger transition, a corner logo and lower third used across every scene, and a countdown page.</p>
+        <div class="actions" style="margin-top:12px">
+          <a class="btn gold small" href="downloads/Throne-of-Grace-OBS-Kit.zip" download>⬇ Download OBS kit (zip)</a>
+          <a class="btn line small" href="downloads/obs/countdown.html" download>countdown.html</a>
+        </div>
+        <div class="actions" style="margin-top:0;padding-top:0">
+          <a class="btn line small" href="downloads/obs/Throne%20of%20Grace%20OBS%20Scenes%20(Windows).json" download>Scene collection · Windows</a>
+          <a class="btn line small" href="downloads/obs/Throne%20of%20Grace%20OBS%20Scenes%20(Mac).json" download>Scene collection · Mac</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Scene</th><th>What's in it</th></tr></thead>
+      <tbody>
+        <tr><td><b>TOG • Starting Soon</b></td><td>Motion background, 3D logo and a live countdown to the next service</td></tr>
+        <tr><td><b>TOG • Intro</b></td><td>3D intro sting that lands on the Welcome slide</td></tr>
+        <tr><td><b>TOG • Live</b></td><td>Camera and 3D corner logo. The lower third is ready to switch on with its eye icon</td></tr>
+        <tr><td><b>TOG • Sermon</b></td><td>Camera, corner logo and the preacher's lower third</td></tr>
+        <tr><td><b>TOG • Sermon Title</b> / <b>Announcements</b></td><td>Branded cards with editable text</td></tr>
+        <tr><td><b>TOG • Be Right Back</b> / <b>Ending</b></td><td>Holding and closing slides</td></tr>
+        <tr><td><b>[Overlay] Lower Third</b></td><td>Edit the name and title once here and it updates in every scene</td></tr>
+        <tr><td><b>Transition: TOG Stinger</b></td><td>Brand-colour wipe. OBS cuts at 1.2 s while the screen is covered</td></tr>
+      </tbody>
+    </table></div>
+
+    <div style="height:20px"></div>
+    <ol class="steps">
+      <li><b>Put the folder in place.</b> Unzip the OBS kit and move the <code>ThroneOfGrace</code> folder to <code>C:\ThroneOfGrace</code> (Windows) or <code>/Users/Shared/ThroneOfGrace</code> (Mac: Finder → Go → Go to Folder). Somewhere else also works: OBS shows <em>Missing Files</em>; click <em>Search Directory</em>, pick the folder, then <em>Apply</em>.</li>
+      <li><b>Canvas size.</b> OBS → Settings → Video: set the Base (Canvas) Resolution to <code>1920x1080</code>.</li>
+      <li><b>Import.</b> OBS → <kbd>Scene Collection</kbd> → <kbd>Import</kbd>, click <kbd>…</kbd>, choose the Windows or Mac <code>.json</code>, tick it, then click <kbd>Import</kbd>. Then select <em>Scene Collection → Throne of Grace</em>.</li>
+      <li><b>Camera.</b> In <em>TOG • Live</em>, double-click <em>Camera</em> and pick your camera or capture card. The Sermon scene uses it too.</li>
+      <li><b>Service times.</b> Open <code>countdown.html</code> in Notepad or TextEdit and edit the times near the top (<code>day: 0</code> is Sunday; 24-hour clock). Save, then right-click <em>Countdown</em> in OBS and choose <em>Refresh</em>.</li>
+      <li><b>Lyrics and Scripture from FreeShow.</b> Install the free <em>DistroAV</em> (NDI) plugin for OBS. In FreeShow, add a second output with NDI turned on, using the <em>TOG Lyrics – Livestream</em> and <em>TOG Scripture – Livestream</em> templates (transparent background). Then in OBS add an <em>NDI Source</em> to <em>TOG • Live</em> above the Camera.</li>
+    </ol>
   </section>
 
   <section id="media">

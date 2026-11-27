@@ -1,4 +1,4 @@
-# Throne of Grace · FreeShow Kit
+# Throne of Grace · FreeShow & OBS Kit
 
 3D animated overlays, motion backgrounds and ready-to-import FreeShow templates for Throne of Grace (RCCG).
 
@@ -19,7 +19,11 @@
 | TOG Scripture / – Motion / – Livestream | Scripture templates | Use FreeShow's `{scripture_text}` and `{scripture_reference}` values. |
 | TOG Announcement, TOG Sermon, TOG Welcome | Presentation templates | Branded title cards. |
 
-Import with **File → Import → More options → Template / Overlay** (FreeShow 1.6.7+). The full guide is on the Pages site and in `KIT-README.txt`.
+## OBS livestream kit
+
+`docs/downloads/Throne-of-Grace-OBS-Kit.zip` contains a ready-made OBS scene collection (Windows and Mac versions) with 8 scenes, the brand stinger set as the scene transition, nested corner-logo and lower-third overlays, and a browser-source countdown (`obs/countdown.html`; edit the service times at the top). Unzip it to `C:\ThroneOfGrace` or `/Users/Shared/ThroneOfGrace`, then use **Scene Collection → Import**. Full steps are in `obs/OBS-README.txt`.
+
+Import into FreeShow with **File → Import → More options → Template / Overlay** (FreeShow 1.6.7+). The full guide is on the Pages site and in `KIT-README.txt`.
 
 ## Rebuilding (only if you change the designs)
 
@@ -29,6 +33,7 @@ Requires Node 18+, Playwright (Chromium), ffmpeg, Python 3 and ImageMagick.
 ./tools/build-media.sh           # renders src/scenes/*.html → dist/ (videos + stills)
 python3 tools/build_freeshow.py  # packs dist/ → dist/freeshow/*.fstemplate|*.fsoverlay
 python3 tools/verify_import.py   # replays FreeShow's import logic (Windows + Mac paths)
+python3 tools/build_obs.py       # builds the OBS kit (scene collections + zip)
 python3 tools/build_site.py      # assembles docs/ (Pages site + offline kit zip)
 ```
 
