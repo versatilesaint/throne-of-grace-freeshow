@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lower third loop</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+  #stage{position:absolute;inset:0;perspective:1800px;perspective-origin:20% 85%;overflow:hidden}
+  #plate{position:absolute;left:150px;top:820px;width:1240px;height:180px;transform-style:preserve-3d;transform-origin:0 50%}
+  .face{position:absolute;left:0;top:0;width:100%;height:100%}
+  #name{top:0;height:100px;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);
+        background:linear-gradient(180deg,#22b257 0%,#0f8a3c 38%,#076a2c 70%,#044a1e 100%)}
+  #name::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,#b8860b,#fff0b0 30%,#f3c44a 60%,#b8860b)}
+  #name::after{content:"";position:absolute;left:0;right:0;top:7px;height:30px;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent)}
+  #title{top:100px;height:70px;left:0;width:88%;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);
+        background:linear-gradient(180deg,#3446c4 0%,#1b2a8f 45%,#0a1250 100%)}
+  #title::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#e3141b,#ff6a5e 50%,#e3141b)}
+  #edge{transform:translateZ(-14px);background:#021f0d;clip-path:polygon(0 0,100% 0,96% 55%,84.5% 55%,84.5% 94%,0 94%);filter:blur(1px)}
+  #shadow{position:absolute;left:150px;top:840px;width:1240px;height:180px;background:rgba(0,0,0,.55);filter:blur(22px);clip-path:none;border-radius:20px}
+  #sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:300% 100%;
+         clip-path:polygon(0 0,100% 0,96% 58%,84.5% 58%,84.5% 100%,0 100%);mix-blend-mode:normal}
+  .world{position:absolute;left:215px;top:850px;transform-style:preserve-3d}
+  #disc{position:absolute;left:55px;top:745px;width:330px;height:330px;border-radius:50%;
+        background:radial-gradient(circle,rgba(243,196,74,.55),rgba(243,196,74,.15) 45%,transparent 70%)}
+</style></head>
+<body><div id="stage">
+  <div id="shadow"></div>
+  <div id="plate"><div class="face" id="edge"></div><div class="face" id="name"></div><div class="face" id="title"></div><div class="face" id="sheen"></div></div>
+  <div id="disc"></div>
+  <div class="world" id="world"></div>
+  <div id="fx"></div>
+</div>
+<script type="module">
+// Seamless 8 s loop. Text is NOT baked in: FreeShow text boxes sit on top
+// (name box: x 400–1330, y 832–912 · title box: x 400–1200, y 922–982).
+import { makeLogo3D, makeSparks, makeGlint, seg, ready, LOGO } from "./common.js";
+const DUR = 8, TAU = Math.PI * 2;
+const plate = document.getElementById("plate"), sheenEl = document.getElementById("sheen"), disc = document.getElementById("disc");
+const LW = 330;
+const logo = makeLogo3D(document.getElementById("world"), { width: LW, depth: 14, layers: 12 });
+const sparks = makeSparks(document.getElementById("fx"), 1920, 1080, 26, 41);
+const glint = makeGlint(document.getElementById("fx"), 110);
+const fxCanvas = document.querySelector("#fx canvas");
+// keep the drift particles in the plate area only
+fxCanvas.style.clipPath = "inset(700px 500px 40px 60px)";
+window.renderAt = (t) => {
+  const p = t / DUR;
+  plate.style.transform = `rotateY(${-7 + Math.sin(p * TAU) * 2.2}deg) rotateX(${2 + Math.sin(p * TAU * 2) * 1}deg)`;
+  const s = seg(t, 1.0, 2.4);
+  sheenEl.style.opacity = s > 0 && s < 1 ? 1 : 0;
+  sheenEl.style.backgroundPosition = `${100 - s * 100}% 0`;
+  const ry = Math.sin(p * TAU) * 20, y = Math.sin(p * TAU * 2) * 4;
+  logo.set({ ry, rx: Math.sin(p * TAU * 2 + 1) * 5, y, sheen: seg(t, 4.0, 5.0) > 0 && t < 5 ? seg(t, 4, 5) : -1 });
+  disc.style.opacity = 0.7 + 0.3 * Math.sin(p * TAU * 2);
+  sparks.drift(t, DUR, 0.9);
+  glint.set(215 + (LOGO.crown.x / LOGO.w - 0.5) * LW, 850 + (LOGO.crown.y / LOGO.h - 0.5) * logo.height + y, seg(t, 6, 6.7), t * 90);
+};
+await ready();
+window.DURATION = DUR; window.renderAt(0); window.sceneReady = true;
+</script></body></html>

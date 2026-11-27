@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Corner logo loop</title>
+<style>
+  html,body{margin:0;width:800px;height:500px;overflow:hidden;background:transparent}
+  #stage{position:absolute;inset:0;perspective:1400px;overflow:hidden}
+  #halo{position:absolute;left:0;top:0;width:700px;height:420px;border-radius:50%;
+        background:radial-gradient(ellipse, rgba(243,196,74,.35) 0%, rgba(243,196,74,.12) 40%, transparent 70%)}
+  .world{position:absolute;left:400px;top:255px;transform-style:preserve-3d}
+</style></head>
+<body><div id="stage"><div id="halo"></div><div class="world" id="world"></div><div id="fx"></div></div>
+<script type="module">
+// Seamless 12 s loop: confident 3D sway, sheen sweep, crown glint, one bold full spin per loop.
+import { makeLogo3D, makeSparks, makeGlint, seg, ease, ready, LOGO } from "./common.js";
+const DUR = 12, TAU = Math.PI * 2;
+const LW = 660;
+const logo = makeLogo3D(document.getElementById("world"), { width: LW, depth: 26, layers: 18 });
+const fx = document.getElementById("fx");
+const sparks = makeSparks(fx, 800, 500, 40, 5);
+const glint = makeGlint(fx, 150);
+const halo = document.getElementById("halo");
+const cx = 400, cy = 255;
+window.renderAt = (t) => {
+  const p = t / DUR;
+  let ry = Math.sin(p * TAU * 2) * 16;
+  const rx = Math.sin(p * TAU * 3 + 1) * 6;
+  const y = Math.sin(p * TAU * 4) * 6;
+  // full spin between 8.0s and 9.4s
+  const sp = seg(t, 8.0, 9.4);
+  ry += ease.inOut(sp) * 360;
+  const pop = Math.sin(sp * Math.PI);
+  const sheen = t > 2 && t < 3.2 ? seg(t, 2, 3.2) : t > 9.4 && t < 10.4 ? seg(t, 9.4, 10.4) : -1;
+  logo.set({ rx, ry, y, scale: 1 + pop * 0.06, sheen });
+  halo.style.transform = `translate(${cx - 350}px, ${cy - 210}px) scale(${1 + 0.06 * Math.sin(p * TAU * 2)})`;
+  halo.style.opacity = 0.75 + 0.25 * Math.sin(p * TAU * 2) + pop * 0.5;
+  sparks.drift(t, DUR, 0.9);
+  const cxr = cx + (LOGO.crown.x / LOGO.w - 0.5) * LW, cyr = cy + (LOGO.crown.y / LOGO.h - 0.5) * logo.height + y;
+  glint.set(cxr, cyr, seg(t, 4.5, 5.3), t * 80);
+};
+await ready();
+window.DURATION = DUR; window.renderAt(0); window.sceneReady = true;
+</script></body></html>

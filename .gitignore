@@ -1,0 +1,5 @@
+.preview/
+.frames/
+.render.log
+dist/
+node_modules/

@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Transition sting</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+  #stage{position:absolute;inset:0;perspective:1600px;overflow:hidden}
+  .band{position:absolute;top:-600px;height:2280px;transform-origin:0 0;box-shadow:0 0 50px rgba(0,0,0,.5)}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 12%,transparent 85%,rgba(0,0,0,.35))}
+  .world{position:absolute;left:960px;top:520px;transform-style:preserve-3d}
+</style></head>
+<body><div id="stage"><div id="bands"></div><div id="raysL"></div><div class="world" id="world"></div><div id="fx"></div></div>
+<script type="module">
+// 2.5 s stinger: brand-colour bands wipe across and fully cover the screen 0.85–1.55 s
+// (cut your slide underneath at ~1.2 s), the logo spins in, then bands wipe out.
+import { makeLogo3D, makeRays, makeSparks, seg, ease, lerp, ready } from "./common.js";
+const DUR = 2.5;
+const colors = [
+  ["#e3141b", "#ff5a4e"], ["#1b2a8f", "#4153d6"], ["#f3c44a", "#fff0b0"], ["#063d1c", "#0f8a3c"],
+];
+const bandsEl = document.getElementById("bands");
+const W = 1100; // each band width; skewed
+const bands = colors.map(([a, b], i) => {
+  const d = document.createElement("div");
+  d.className = "band";
+  d.style.width = (i === 3 ? 3400 : W) + "px";
+  d.style.background = `linear-gradient(90deg, ${b}, ${a})`;
+  bandsEl.appendChild(d);
+  return d;
+});
+const rays = makeRays(document.getElementById("raysL"), 2600);
+const logo = makeLogo3D(document.getElementById("world"), { width: 900, depth: 34, layers: 20 });
+const sparks = makeSparks(document.getElementById("fx"), 1920, 1080, 110, 3);
+window.renderAt = (t) => {
+  bands.forEach((b, i) => {
+    const inP = ease.inOut(seg(t, 0.0 + i * 0.1, 0.55 + i * 0.1));
+    const outP = ease.inOut(seg(t, 1.55 + (3 - i) * 0.06, 2.2 + (3 - i) * 0.06));
+    const startX = -2500 - i * 150, restX = i === 3 ? -800 : -400 + i * 700, endX = 2600 + i * 200;
+    const x = outP > 0 ? lerp(restX, endX, outP) : lerp(startX, restX, inP);
+    b.style.transform = `translateX(${x}px) skewX(-18deg)`;
+  });
+  const lp = seg(t, 0.55, 1.15);
+  const lo = seg(t, 1.45, 1.75);
+  const ry = lerp(-360, 0, ease.out(lp)) + ease.in(lo) * 120;
+  const scale = lerp(0.2, 1, ease.outBack(lp)) * (1 - ease.in(lo) * 0.3);
+  logo.set({ ry, scale, opacity: lp > 0 ? 1 - ease.in(lo) : 0, sheen: seg(t, 1.0, 1.5) });
+  const rp = seg(t, 0.5, 1.8);
+  rays.set(960, 520, t * 40, lerp(0.3, 1.1, ease.out(rp)), Math.sin(rp * Math.PI) * 0.8);
+  sparks.burst(960, 520, seg(t, 0.95, 2.3), 1000, 1);
+};
+await ready();
+window.DURATION = DUR; window.renderAt(0); window.sceneReady = true;
+</script></body></html>

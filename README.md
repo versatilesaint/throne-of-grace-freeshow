@@ -1,0 +1,37 @@
+# Throne of Grace · FreeShow Kit
+
+3D animated overlays, motion backgrounds and ready-to-import FreeShow templates for Throne of Grace (RCCG).
+
+**Live page:** published from the `docs/` folder with GitHub Pages. It has previews, one-click downloads and the setup guide.
+**Projection PC:** download `docs/downloads/Throne-of-Grace-FreeShow-Kit.zip` once and import it. Nothing needs the internet after that.
+
+## What's in the kit
+
+| FreeShow item | Type | What it is |
+|---|---|---|
+| TOG Intro Sting | Overlay | 7 s 3D logo fly-in with light burst, ribbons and sparks. Clears itself. |
+| TOG Transition Sting | Overlay | 2.5 s brand-colour wipe. The screen is fully covered at about 1.2 s. |
+| TOG Corner Logo 3D | Overlay | 12 s seamless 3D logo loop, top-right. |
+| TOG Corner Logo (Static) | Overlay | The same logo as a still PNG. |
+| TOG Lower Third | Overlay | Animated 3D bar with editable name and title. |
+| TOG Lyrics | Song template | Motion background with large lyrics. |
+| TOG Lyrics – Livestream | Song template | Transparent background with a lower lyrics bar. |
+| TOG Scripture / – Motion / – Livestream | Scripture templates | Use FreeShow's `{scripture_text}` and `{scripture_reference}` values. |
+| TOG Announcement, TOG Sermon, TOG Welcome | Presentation templates | Branded title cards. |
+
+Import with **File → Import → More options → Template / Overlay** (FreeShow 1.6.7+). The full guide is on the Pages site and in `KIT-README.txt`.
+
+## Rebuilding (only if you change the designs)
+
+Requires Node 18+, Playwright (Chromium), ffmpeg, Python 3 and ImageMagick.
+
+```bash
+./tools/build-media.sh           # renders src/scenes/*.html → dist/ (videos + stills)
+python3 tools/build_freeshow.py  # packs dist/ → dist/freeshow/*.fstemplate|*.fsoverlay
+python3 tools/verify_import.py   # replays FreeShow's import logic (Windows + Mac paths)
+python3 tools/build_site.py      # assembles docs/ (Pages site + offline kit zip)
+```
+
+- `src/assets/logo.png` is the master logo. Replace it to update everything.
+- Each scene in `src/scenes/` is a 3D HTML/CSS animation. Every scene exposes `renderAt(t)`, so the renderer captures frames deterministically.
+- Preview frames without rendering a whole video: `node tools/render.mjs intro --frames 1,2.5,4`.

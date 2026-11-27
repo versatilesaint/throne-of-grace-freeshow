@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Intro sting</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+  #stage{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 45%;overflow:hidden}
+  #bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#0f8a3c 0%,#063d1c 45%,#0a1250 100%)}
+  #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
+  #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fff 0%,#fff3c4 18%,rgba(243,196,74,.0) 55%)}
+  #ring{position:absolute;left:0;top:0;border-radius:50%;border:10px solid rgba(255,230,150,.9);box-shadow:0 0 60px 20px rgba(243,196,74,.6), inset 0 0 40px 10px rgba(243,196,74,.6)}
+  .world{position:absolute;left:960px;top:470px;transform-style:preserve-3d}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="vig"></div><div id="raysL"></div><div id="ribbons"></div><div id="ring"></div><div id="flash"></div><div class="world" id="world"></div><div id="fx"></div></div>
+<script type="module">
+import { makeLogo3D, makeRays, makeSparks, makeGlint, makeRibbon, seg, ease, lerp, clamp, ready, LOGO } from "./common.js";
+const DUR = 7;
+const stage = document.getElementById("stage");
+const bg = document.getElementById("bg"), vig = document.getElementById("vig"), flash = document.getElementById("flash"), ring = document.getElementById("ring");
+const rays = makeRays(document.getElementById("raysL"), 3000);
+const rays2 = makeRays(document.getElementById("raysL"), 2200, "255,255,255");
+const ribbonsEl = document.getElementById("ribbons");
+const ribRed = makeRibbon(ribbonsEl, 1920, 1080, { color: "#e3141b", colorHi: "#ff6a5e", width: 70, path: "M -150 760 C 300 1000, 700 640, 1100 860 S 1700 1020, 2100 700" });
+const ribBlue = makeRibbon(ribbonsEl, 1920, 1080, { color: "#1b2a8f", colorHi: "#5b6cff", width: 50, path: "M -150 690 C 350 900, 760 560, 1150 780 S 1750 930, 2100 620" });
+const ribGold = makeRibbon(ribbonsEl, 1920, 1080, { color: "#d9a520", colorHi: "#fff1b0", width: 18, path: "M 2100 300 C 1600 120, 1200 380, 800 220 S 200 80, -150 330" });
+const LW = 1100;
+const logo = makeLogo3D(document.getElementById("world"), { width: LW, depth: 40, layers: 24 });
+const fx = document.getElementById("fx");
+const sparks = makeSparks(fx, 1920, 1080, 140, 11);
+const drift = makeSparks(fx, 1920, 1080, 60, 23);
+const glint = makeGlint(fx, 340);
+const glint2 = makeGlint(fx, 200);
+const LH = logo.height;
+const cx = 960, cy = 470;
+const crown = (sc) => ({ x: cx + (LOGO.crown.x / LOGO.w - 0.5) * LW * sc, y: cy + (LOGO.crown.y / LOGO.h - 0.5) * LH * sc });
+
+window.renderAt = (t) => {
+  // backdrop fades in fast, out at end
+  const bgIn = ease.out(seg(t, 0, 0.35)), bgOut = ease.in(seg(t, 6.2, 6.9));
+  const bgA = bgIn * (1 - bgOut);
+  bg.style.opacity = bgA; vig.style.opacity = bgA;
+  // flash
+  const f = seg(t, 0.15, 0.9);
+  flash.style.opacity = f > 0 && f < 1 ? Math.sin(f * Math.PI) * (f < .3 ? 1 : 1 - (f - .3) / .7) * 1.1 : 0;
+  const f2 = seg(t, 1.45, 1.9);
+  if (f2 > 0 && f2 < 1) flash.style.opacity = Math.max(+flash.style.opacity, Math.sin(f2 * Math.PI) * 0.55);
+  // shock ring at impact
+  const rp = seg(t, 1.45, 2.4);
+  const rs = lerp(200, 2600, ease.outExpo(rp));
+  ring.style.width = ring.style.height = rs + "px";
+  ring.style.transform = `translate(${cx - rs / 2}px, ${cy - rs / 2}px)`;
+  ring.style.opacity = rp > 0 && rp < 1 ? (1 - rp) : 0;
+  // rays
+  const rayIn = ease.outExpo(seg(t, 0.2, 1.6)), rayOut = ease.in(seg(t, 5.8, 6.6));
+  rays.set(cx, cy, t * 14, lerp(0.2, 1, rayIn) * (1 - rayOut * 0.6), rayIn * (1 - rayOut) * 0.85);
+  rays2.set(cx, cy, -t * 9 + 7, lerp(0.1, 0.9, rayIn) * (1 - rayOut * 0.6), rayIn * (1 - rayOut) * 0.35);
+  // ribbons draw in, then sweep away
+  ribRed.set(ease.inOut(seg(t, 0.3, 1.5)), ease.inOut(seg(t, 5.7, 6.6)));
+  ribBlue.set(ease.inOut(seg(t, 0.45, 1.65)), ease.inOut(seg(t, 5.8, 6.7)));
+  ribGold.set(ease.inOut(seg(t, 0.6, 1.8)), ease.inOut(seg(t, 5.6, 6.5)));
+  // logo: fly in from deep space with a 1.5-turn spin, settle with overshoot
+  const pin = seg(t, 0.25, 1.55);
+  const e = ease.outBack(pin);
+  let ry = lerp(-540, 0, ease.out(pin));
+  let rx = lerp(25, 0, e), z = lerp(-4200, 0, ease.out(pin)), scale = 1;
+  let opacity = clamp(pin * 4);
+  let y = 0;
+  // hold: confident float
+  const hold = t - 1.55;
+  if (t > 1.55) {
+    ry = Math.sin(hold * 1.3) * 14 * clamp(hold * 2);
+    rx = Math.sin(hold * 0.9 + 1) * 5 * clamp(hold * 2);
+    y = Math.sin(hold * 1.6) * 10;
+    // impact squash
+    const im = seg(t, 1.55, 1.9);
+    scale = 1 + Math.sin(im * Math.PI) * 0.06;
+  }
+  // exit: tip back and zoom through camera
+  const pout = seg(t, 5.7, 6.6);
+  if (pout > 0) {
+    const eo = ease.inBack(pout);
+    ry += eo * 200; z += eo * 1500; opacity *= 1 - ease.in(pout);
+  }
+  const sheen = t < 2.0 ? -1 : t < 3.1 ? seg(t, 2.0, 3.1) : t > 4.2 && t < 5.2 ? seg(t, 4.2, 5.2) : -1;
+  logo.set({ rx, ry, z, y, scale, opacity, sheen });
+  // particles
+  sparks.burst(cx, cy, seg(t, 1.5, 3.6), 1100, 1);
+  drift.drift(t, 7, ease.out(seg(t, 1.6, 2.6)) * (1 - ease.in(seg(t, 5.6, 6.4))));
+  const c = crown(1);
+  glint.set(c.x, c.y + y - 10, seg(t, 2.5, 3.3), t * 60);
+  glint2.set(c.x + 150, c.y + y + 40, seg(t, 4.6, 5.2), -t * 50);
+};
+await ready();
+window.DURATION = DUR;
+window.renderAt(0);
+window.sceneReady = true;
+</script></body></html>

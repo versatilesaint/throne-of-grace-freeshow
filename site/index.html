@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Throne of Grace · FreeShow Kit</title>
+<meta name="description" content="3D overlays, motion backgrounds and templates for Throne of Grace projection in FreeShow.">
+<link rel="icon" href="media/overlays/TOG-Logo-Transparent.png">
+<style>
+  :root{
+    --bg:#04150b; --bg2:#071f11; --card:#0b2a17; --line:rgba(243,196,74,.22);
+    --text:#f4f1e6; --muted:#b9c4b8; --gold:#f3c44a; --gold2:#fff0b0; --green:#0f8a3c; --navy:#1b2a8f; --red:#e3141b;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){ --bg:#f6f3e8; --bg2:#ece6d2; --card:#ffffff; --line:rgba(15,138,60,.25); --text:#10241a; --muted:#4e5f53; --gold:#9a6b00; --gold2:#7a5400; }
+  }
+  :root[data-theme="light"]{ --bg:#f6f3e8; --bg2:#ece6d2; --card:#ffffff; --line:rgba(15,138,60,.25); --text:#10241a; --muted:#4e5f53; --gold:#9a6b00; --gold2:#7a5400; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header.hero{background:radial-gradient(ellipse at 50% 0%,#0f8a3c 0%,#063d1c 45%,#0a1250 110%);color:#fff;padding:40px 0 56px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-30px;height:70px;background:linear-gradient(180deg,#1b2a8f 0 40%,#e3141b 40% 100%);border-radius:50%;opacity:.9}
+  .hero-video{display:block;width:min(900px,100%);margin:0 auto;aspect-ratio:16/9;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  h1{font-size:clamp(28px,5vw,46px);margin:28px 0 6px;text-align:center;letter-spacing:.5px}
+  .sub{text-align:center;color:#e6edd9;max-width:720px;margin:0 auto}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:15px}
+  .btn.gold{background:linear-gradient(180deg,#fff0b0,#f3c44a 45%,#c9940f);color:#1b1200}
+  .btn.ghost{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}
+  .btn.small{padding:8px 14px;font-size:14px}
+  .btn.line{border-color:var(--line);color:var(--text);background:transparent}
+  section{padding:48px 0 8px}
+  h2{font-size:28px;margin:0 0 6px}
+  h2 + p{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{margin:0;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;container-type:inline-size}
+  .screen.checker{background:repeating-conic-gradient(#3a3f46 0 25%,#2a2e33 0 50%) 0 0/24px 24px}
+  .screen > video,.screen > img.bgmedia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+  .stage .item{position:absolute;display:flex;overflow:hidden}
+  .stage .item .lines{width:100%}
+  .stage .item .line{width:100%}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+  .steps b{color:var(--text)}
+  code,kbd{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+  .note{border-left:4px solid var(--gold);background:var(--bg2);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold)}
+  .tablewrap{overflow-x:auto}
+  footer{padding:40px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+  .bgswitch{display:flex;gap:6px;flex-wrap:wrap}
+  .bgswitch button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+  .bgswitch button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+  @media (max-width:420px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <video class="hero-video" src="media/overlays/TOG-Intro-Sting.webm" autoplay muted loop playsinline style="background:#04150b"></video>
+    <h1>Throne of Grace · FreeShow Kit</h1>
+    <p class="sub">3D animated overlays, motion backgrounds and ready-to-import templates for the projection screen and the livestream. It all runs offline on the projection PC (Windows or Mac).</p>
+    <div class="cta">
+      <a class="btn gold" href="downloads/Throne-of-Grace-FreeShow-Kit.zip" download>⬇ Download full offline kit</a>
+      <a class="btn ghost" href="#setup">Setup guide</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="overlays">
+    <h2>Overlays</h2>
+    <p>Transparent overlays that go on top of anything: lyrics, video or camera. Import the <code>.fsoverlay</code> files into FreeShow's Overlays tab.</p>
+    <div class="bgswitch" id="ovbg" role="group" aria-label="Preview backdrop">
+      <button data-bg="checker" aria-pressed="true">Transparent</button>
+      <button data-bg="media/backgrounds/1080p/TOG-Lyrics.jpg" aria-pressed="false">On lyrics background</button>
+      <button data-bg="black" aria-pressed="false">On black</button>
+    </div>
+    <div style="height:14px"></div>
+    <div class="grid" id="overlay-grid"></div>
+  </section>
+
+  <section id="templates">
+    <h2>Templates</h2>
+    <p>Each template includes its background. The text shown here is sample text: FreeShow fills in your own lyrics, Scripture or announcement text.</p>
+    <div class="grid" id="template-grid"></div>
+  </section>
+
+  <section id="media">
+    <h2>Raw media</h2>
+    <p>The same files on their own, for when you want to build your own slides.</p>
+    <div class="tablewrap"><table id="media-table"><thead><tr><th>File</th><th>Use</th><th>Size</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="setup">
+    <h2>Setup guide</h2>
+    <p>Do this once on the projection PC. After that, nothing needs the internet.</p>
+    <ol class="steps">
+      <li><b>Download the kit.</b> Click <em>Download full offline kit</em> above and unzip it somewhere permanent, e.g. <code>Documents\Throne of Grace FreeShow Kit</code> (Windows) or <code>~/Documents/Throne of Grace FreeShow Kit</code> (Mac).</li>
+      <li><b>Import the templates.</b> In FreeShow, open <kbd>File</kbd> → <kbd>Import</kbd> → <kbd>More options</kbd> → <kbd>Template</kbd>, select every <code>.fstemplate</code> file in the kit's <code>freeshow</code> folder, and open them. FreeShow copies the backgrounds into its own data folder.</li>
+      <li><b>Import the overlays.</b> Same place: <kbd>File</kbd> → <kbd>Import</kbd> → <kbd>More options</kbd> → <kbd>Overlay</kbd> and select every <code>.fsoverlay</code> file.</li>
+      <li><b>Set your defaults.</b> Open a song, choose the <b>TOG Lyrics</b> template (or right-click it in the Templates tab and set it as the default for new shows). In the Scripture drawer, choose <b>TOG Scripture</b> as the Scripture template.</li>
+      <li><b>During service:</b> click <b>TOG Intro Sting</b> to open the service (it clears itself after 7 s). Use <b>TOG Transition Sting</b> between segments: change your slide about 1 second after starting it, while the screen is fully covered. Leave <b>TOG Corner Logo 3D</b> on as a watermark. For speakers, edit the two text lines in <b>TOG Lower Third</b> and click it.</li>
+    </ol>
+    <div style="height:16px"></div>
+    <div class="note">
+      <b>Notes.</b> The kit was built against import format of FreeShow 1.6.7 (the current stable release). If your FreeShow has no Overlay option under Import, update FreeShow, or add the <code>.webm</code> files manually: create a new overlay, add a <em>Media</em> item and pick the video. The templates use fonts that ship with both Windows and Mac (Arial, Arial Black, Georgia). 4K versions of every still background are in <code>backgrounds/4K</code>. For a 4K output, right-click a template → Edit, and swap its background.
+    </div>
+  </section>
+</main>
+<footer class="wrap">Throne of Grace · RCCG · FreeShow projection kit</footer>
+
+<script>
+const MANIFEST = /*MANIFEST*/null;
+const MEDIA_SIZES = /*SIZES*/{};
+const SAMPLE = {
+  "{scripture_reference}": "John 3:16", "{scripture_name}": "King James Version", "{scripture_number} ": "16 ",
+  "{scripture_text}": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+  "Lyrics": "Holy, holy, holy\nLord God Almighty",
+  "ANNOUNCEMENT": "THANKSGIVING SERVICE", "Details go here": "Sunday 7 December · 9:00 AM\nCome with your family and friends. Refreshments after service.",
+  "SERMON TITLE": "THE THRONE OF GRACE", "Sermon point or scripture": "Let us therefore come boldly unto the throne of grace. Hebrews 4:16",
+  "Speaker Name": "Pastor John Adeyemi", "Title • Ministry": "Senior Pastor · Throne of Grace",
+};
+const DESC = {
+  tog_corner_logo: "Seamless 12-second loop: 3D sway, sheen sweep, crown glint and a full spin once per loop. Sits top-right.",
+  tog_corner_logo_static: "The same corner logo as a still image, for quieter moments.",
+  tog_lower_third: "3D emerald, gold and navy bar with an animated logo badge. Edit the name and title text in FreeShow.",
+  tog_intro_sting: "7-second opener: light burst, the logo flies in with a spin, ribbons and sparks. Clears itself.",
+  tog_transition_sting: "2.5-second brand-colour wipe with a logo spin. Fully covers the screen from 0.9 to 1.5 s, so cut underneath then.",
+  tog_lyrics: "Big bold lyrics over the looping motion background.",
+  tog_lyrics_livestream: "Lyrics in a branded bar along the bottom with a transparent background, for the livestream output.",
+  tog_scripture: "Gold-framed Scripture with the reference in a gold banner. Works with FreeShow's Bible drawer.",
+  tog_scripture_motion: "Scripture over the darker motion background.",
+  tog_scripture_livestream: "Scripture as a lower-third bar for the livestream.",
+  tog_announcement: "Bold split layout with the 3D logo on the left and your announcement on the right.",
+  tog_sermon: "Sermon title card with a sermon point underneath.",
+  tog_welcome: "Holding slide with the big 3D logo, for before service and walk-in.",
+};
+const $ = (s, r = document) => r.querySelector(s);
+const toMedia = (p) => p.replace(MANIFEST.fake, "").trim();
+function findMediaPath(name) {
+  for (const it of MANIFEST.items) for (const m of it.media) if (m.endsWith("/" + name)) return "media/" + m;
+  return "media/" + name;
+}
+function buildStage(items) {
+  const st = document.createElement("div");
+  st.className = "stage";
+  for (const it of items) {
+    const d = document.createElement("div");
+    d.className = "item";
+    d.style.cssText = it.style + (it.align || "");
+    if (it.type === "media") {
+      const src = findMediaPath(toMedia(it.src));
+      const m = document.createElement(src.endsWith(".webm") ? "video" : "img");
+      m.src = src;
+      if (m.tagName === "VIDEO") { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; }
+      m.style.cssText = `width:100%;height:100%;object-fit:${it.fit || "contain"}`;
+      d.appendChild(m);
+    } else if (it.lines) {
+      const ls = document.createElement("div");
+      ls.className = "lines";
+      for (const line of it.lines) {
+        const l = document.createElement("div");
+        l.className = "line";
+        l.style.cssText = line.align || "text-align:center;";
+        for (const run of line.text) {
+          const sp = document.createElement("span");
+          sp.style.cssText = run.style + "white-space:pre-wrap;line-height:1.15;";
+          sp.textContent = SAMPLE[run.value] ?? run.value;
+          l.appendChild(sp);
+        }
+        ls.appendChild(l);
+      }
+      d.appendChild(ls);
+      if (it.textFit === "shrinkToFit") d.dataset.fit = "1";
+    }
+    st.appendChild(d);
+  }
+  return st;
+}
+function fitText(stage) {
+  stage.querySelectorAll('.item[data-fit="1"]').forEach((d) => {
+    const spans = [...d.querySelectorAll("span")];
+    const base = spans.map((s) => parseFloat(getComputedStyle(s).fontSize));
+    let k = 1;
+    while ((d.scrollHeight > d.clientHeight + 2 || d.scrollWidth > d.clientWidth + 2) && k > 0.3) {
+      k -= 0.04;
+      spans.forEach((s, i) => (s.style.fontSize = base[i] * k + "px"));
+    }
+  });
+}
+function scaleStages() {
+  document.querySelectorAll(".screen").forEach((sc) => {
+    const st = sc.querySelector(".stage");
+    if (st) st.style.transform = `scale(${sc.clientWidth / 1920})`;
+  });
+}
+function card(it, grid, checker) {
+  const c = document.createElement("article");
+  c.className = "card";
+  const sc = document.createElement("div");
+  sc.className = "screen" + (checker ? " checker" : "");
+  const bgPath = it.data.settings?.backgroundPath;
+  if (bgPath) {
+    const src = findMediaPath(toMedia(bgPath));
+    const bg = document.createElement(src.endsWith(".webm") ? "video" : "img");
+    bg.src = src; bg.className = "bgmedia"; bg.alt = "";
+    if (bg.tagName === "VIDEO") { bg.muted = true; bg.autoplay = true; bg.loop = true; bg.playsInline = true; }
+    sc.appendChild(bg);
+  } else if (!checker) {
+    const img = document.createElement("img");
+    img.src = "media/livestream-sample.jpg"; img.className = "bgmedia"; img.alt = "";
+    sc.appendChild(img);
+  }
+  const st = buildStage(it.data.items);
+  sc.appendChild(st);
+  c.appendChild(sc);
+  const kind = it.kind === "template" ? `${it.data.category} template` : "overlay";
+  c.insertAdjacentHTML("beforeend", `<div class="body"><span class="tag">${kind}</span><h3>${it.data.name}</h3><p>${DESC[it.data.id] || ""}</p>
+    <div class="actions"><a class="btn line small" href="downloads/${encodeURIComponent(it.file)}" download>⬇ ${it.file.split(".").pop()}</a></div></div>`);
+  grid.appendChild(c);
+  requestAnimationFrame(() => { scaleStages(); fitText(st); });
+}
+const ovGrid = $("#overlay-grid"), tGrid = $("#template-grid");
+MANIFEST.items.filter((i) => i.kind === "overlay").forEach((i) => card(i, ovGrid, true));
+MANIFEST.items.filter((i) => i.kind === "template").forEach((i) => card(i, tGrid, false));
+document.querySelectorAll("#ovbg button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#ovbg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  ovGrid.querySelectorAll(".screen").forEach((sc) => {
+    const v = b.dataset.bg;
+    sc.classList.toggle("checker", v === "checker");
+    sc.style.background = v === "black" ? "#000" : v === "checker" ? "" : `url(${v}) center/cover`;
+  });
+}));
+const USE = {
+  "TOG-Intro-Sting.webm": "Transparent 1080p, 7 s, plays once", "TOG-Transition-Sting.webm": "Transparent 1080p, 2.5 s, plays once",
+  "TOG-Corner-Logo-3D.webm": "Transparent 800×500, 12 s seamless loop", "TOG-Lower-Third-3D.webm": "Transparent 1080p, 8 s seamless loop (no text)",
+  "TOG-Motion-Background.webm": "1080p, 20 s seamless loop", "TOG-Motion-Background-Dark.webm": "1080p, 20 s seamless loop, darker for long text",
+  "TOG-Corner-Logo.png": "Transparent PNG", "TOG-Lower-Third.png": "Transparent PNG, 1080p", "TOG-Logo-Transparent.png": "Original logo, transparent PNG",
+};
+const tb = $("#media-table tbody");
+Object.entries(MEDIA_SIZES).forEach(([p, size]) => {
+  const name = p.split("/").pop();
+  const use = USE[name] || (p.includes("/4K/") ? "Still background, 3840×2160" : "Still background, 1920×1080");
+  tb.insertAdjacentHTML("beforeend", `<tr><td><a href="media/${p}" download>${p}</a></td><td>${use}</td><td>${size}</td></tr>`);
+});
+addEventListener("resize", scaleStages);
+// script-created videos don't always honour autoplay; start them explicitly (muted, so browsers allow it)
+document.querySelectorAll("video").forEach((v) => { v.muted = true; v.loop = true; v.play().catch(() => {}); });
+</script>
+</body>
+</html>
