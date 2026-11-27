@@ -87,13 +87,13 @@ scripture_items = [
     ]], fit="shrinkToFit"),
     text_item(box(950, 140, 1200, 60), [[("{scripture_name}", f"{SANS}font-size: 32px;color: rgb(243 196 74 / 0.9);")]], align="text-align: left;"),
 ]
-write("template", "tog_scripture", {
+write("template", "tog_bible", {
     "name": "TOG Scripture", "color": GOLD, "category": "scripture",
     "settings": {"mode": "scripture", "backgroundPath": FAKE + still("Scripture").name},
     "items": scripture_items,
 }, [still("Scripture")])
 
-write("template", "tog_scripture_motion", {
+write("template", "tog_bible_motion", {
     "name": "TOG Scripture – Motion", "color": GOLD, "category": "scripture",
     "settings": {"mode": "scripture", "backgroundPath": FAKE + motion_dark.name},
     "items": [
@@ -106,7 +106,7 @@ write("template", "tog_scripture_motion", {
     ],
 }, [motion_dark])
 
-write("template", "tog_scripture_livestream", {
+write("template", "tog_bible_livestream", {
     "name": "TOG Scripture – Livestream", "color": GOLD, "category": "scripture",
     "settings": {"mode": "scripture"},
     "items": [

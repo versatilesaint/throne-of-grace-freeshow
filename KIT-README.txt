@@ -19,6 +19,11 @@ One-time setup (projection PC)
 4. Templates tab: right-click "TOG Lyrics" and set it as the default template for songs.
    Scripture drawer: choose "TOG Scripture" as the Scripture template.
 
+Imported an earlier version and Scripture still looks like FreeShow's default?
+Templates tab: delete the old "TOG Scripture", "TOG Scripture - Motion" and
+"TOG Scripture - Livestream", import the three Scripture .fstemplate files again,
+then pick "TOG Scripture" in the Scripture drawer once more.
+
 Using it in service
 -------------------
 - TOG Intro Sting       Click to open the service. Plays once (7 s) and clears itself.
