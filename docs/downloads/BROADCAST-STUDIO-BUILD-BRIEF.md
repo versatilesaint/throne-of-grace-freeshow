@@ -296,8 +296,8 @@ for later phases. Text that may overflow shrinks to fit (never overflows).
   category, searchable by name or number), Editor (fields, SHOW / Hide / Prev / Next / Save, per-output target
   chips, "update on air as I type"), Rundown (ordered items, 1–9 shortcuts, show/hide/delete), FreeShow Scripture
   panel, Speaker timer (set, start, pause, ±1 min, grace, silent).
-- **Send to switch** on every editor: one flick between OBS, Both (OBS + FreeShow), FreeShow and Stage. Each option
-  sets all three outputs ("only here"); other mixes use the per-output chips. If the graphic is on screen it is taken
+- **Send to switch** on every editor: one flick between OBS, Both (OBS + FreeShow), FreeShow, Stage and All (all
+  three screens). Each option sets all three outputs exactly; other mixes (e.g. OBS + Stage) use the per-output chips. If the graphic is on screen it is taken
   again, so it replaces the graphic in its slot on the new screen.
 - **Split editor (A/B):** two editors side by side, each with its own draft, Save and live typing; Templates and
   Rundown load into the active pane (gold edge; A/B badges in the Rundown); Show A + B, Hide A + B,
@@ -410,7 +410,8 @@ ribbon along the bottom (clipped, so no horizontal scroll), reduced-motion suppo
   nothing on air; Show reaches OBS in < 500 ms; per-output targets are independent; areas around graphics stay
   transparent; a display link cannot write; a wrong key gets 403; slot replacement; Stage timer phases; a quad frame
   has see-through windows (alpha 0) and an opaque panel (alpha 255), and the Editor lists 4 OBS positions; split
-  editor puts A on OBS and B on FreeShow at once, Swap screens exchanges them, Send to Both replaces B.
+  editor puts A on OBS and B on FreeShow at once, Swap screens exchanges them, Send to Both replaces B, Send to
+  Stage moves A to Stage only, Send to All shows A on all three screens.
 - **Link end-to-end** with fake FreeShow and fake OBS servers: Scripture follows FreeShow; fail safe; Follow off;
   NDI switch; **quad frame places Camera 1–4 exactly at the Editor's OBS positions** and hiding the frame restores
   Camera 1 and hides the others; stopping the link takes the Scripture off.
