@@ -296,8 +296,9 @@ for later phases. Text that may overflow shrinks to fit (never overflows).
   category, searchable by name or number), Editor (fields, SHOW / Hide / Prev / Next / Save, per-output target
   chips, "update on air as I type"), Rundown (ordered items, 1–9 shortcuts, show/hide/delete), FreeShow Scripture
   panel, Speaker timer (set, start, pause, ±1 min, grace, silent).
-- **Send to switch** on every editor: one flick between OBS, Both and FreeShow (Stage keeps its own chip). If the
-  graphic is on screen it is taken again, so it replaces the graphic in its slot on the new screen.
+- **Send to switch** on every editor: one flick between OBS, Both (OBS + FreeShow), FreeShow and Stage. Each option
+  sets all three outputs ("only here"); other mixes use the per-output chips. If the graphic is on screen it is taken
+  again, so it replaces the graphic in its slot on the new screen.
 - **Split editor (A/B):** two editors side by side, each with its own draft, Save and live typing; Templates and
   Rundown load into the active pane (gold edge; A/B badges in the Rundown); Show A + B, Hide A + B,
   "A › OBS · B › FreeShow", and Swap screens (exchange the panes' targets, re-take if live). Pane B prefixes its
