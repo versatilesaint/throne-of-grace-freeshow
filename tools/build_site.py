@@ -54,6 +54,9 @@ with zipfile.ZipFile(frames_zip, "w", zipfile.ZIP_STORED) as z:
     for f in sorted((DIST / "freeshow").glob("TOG-Frame-*.fsoverlay")):
         z.write(f, "Camera-Frames/freeshow/" + f.name)
 
+# Organisation-neutral build brief for Claude Code (rebuild the whole system for another organisation)
+shutil.copy2(ROOT / "brief" / "BROADCAST-STUDIO-BUILD-BRIEF.md", DOCS / "downloads" / "BROADCAST-STUDIO-BUILD-BRIEF.md")
+
 # FreeShow import files (the camera-frame overlays live in downloads/frames)
 for f in sorted((DIST / "freeshow").glob("*.fs*")):
     if not f.name.startswith("TOG-Frame-"):
