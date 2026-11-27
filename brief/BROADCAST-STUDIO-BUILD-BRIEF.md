@@ -296,6 +296,13 @@ for later phases. Text that may overflow shrinks to fit (never overflows).
   category, searchable by name or number), Editor (fields, SHOW / Hide / Prev / Next / Save, per-output target
   chips, "update on air as I type"), Rundown (ordered items, 1–9 shortcuts, show/hide/delete), FreeShow Scripture
   panel, Speaker timer (set, start, pause, ±1 min, grace, silent).
+- **Send to switch** on every editor: one flick between OBS, Both and FreeShow (Stage keeps its own chip). If the
+  graphic is on screen it is taken again, so it replaces the graphic in its slot on the new screen.
+- **Split editor (A/B):** two editors side by side, each with its own draft, Save and live typing; Templates and
+  Rundown load into the active pane (gold edge; A/B badges in the Rundown); Show A + B, Hide A + B,
+  "A › OBS · B › FreeShow", and Swap screens (exchange the panes' targets, re-take if live). Pane B prefixes its
+  field ids. Show from anywhere saves that item's unsaved pane edits first. Remember split on/off per device.
+  Slot limits are per output, so the same slot can hold a different graphic on each screen.
 - **Move and resize on screen:** drag the graphic on a live picture of each screen; scale slider; saved per output;
   "same on every screen"; Show/Hide bar remembered per device. The overlay applies it as a transform on the wrapper,
   scaling about the graphic's own centre.
@@ -401,7 +408,8 @@ ribbon along the bottom (clipped, so no horizontal scroll), reduced-motion suppo
 - **End-to-end** against `wrangler dev` with `DEV_AUTH=local` (Playwright): the OBS page is fully transparent with
   nothing on air; Show reaches OBS in < 500 ms; per-output targets are independent; areas around graphics stay
   transparent; a display link cannot write; a wrong key gets 403; slot replacement; Stage timer phases; a quad frame
-  has see-through windows (alpha 0) and an opaque panel (alpha 255), and the Editor lists 4 OBS positions.
+  has see-through windows (alpha 0) and an opaque panel (alpha 255), and the Editor lists 4 OBS positions; split
+  editor puts A on OBS and B on FreeShow at once, Swap screens exchanges them, Send to Both replaces B.
 - **Link end-to-end** with fake FreeShow and fake OBS servers: Scripture follows FreeShow; fail safe; Follow off;
   NDI switch; **quad frame places Camera 1–4 exactly at the Editor's OBS positions** and hiding the frame restores
   Camera 1 and hides the others; stopping the link takes the Scripture off.
