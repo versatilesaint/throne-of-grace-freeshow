@@ -22,6 +22,12 @@ LOCATIONS = {"Windows": "C:/ThroneOfGrace", "Mac": "/Users/Shared/ThroneOfGrace"
 MEDIA = {
     "intro": "overlays/TOG-Intro-Sting.webm",
     "stinger": "overlays/TOG-Transition-Sting.webm",
+    "intro_crown": "overlays/TOG-Intro-Sting-Crown.webm",
+    "intro_glass": "overlays/TOG-Intro-Sting-Glass.webm",
+    "intro_welcome": "overlays/TOG-Intro-Sting-Welcome.webm",
+    "stinger_iris": "overlays/TOG-Transition-Sting-Iris.webm",
+    "stinger_bars": "overlays/TOG-Transition-Sting-Bars.webm",
+    "stinger_light": "overlays/TOG-Transition-Sting-Light.webm",
     "corner": "overlays/TOG-Corner-Logo-3D.webm",
     "lower": "overlays/TOG-Lower-Third-3D.webm",
     "logo_png": "overlays/TOG-Logo-Transparent.png",
@@ -33,6 +39,16 @@ MEDIA = {
     "scripture": "backgrounds/1080p/TOG-Scripture.jpg",
     "lyrics": "backgrounds/1080p/TOG-Lyrics.jpg",
 }
+
+# Extra intros get their own scene; every stinger is offered in OBS's transition list (cut point in ms,
+# when the sting fully covers the screen). "TOG Stinger" stays the default.
+INTROS = [("Crown Rise", "intro_crown"), ("Glass Panels", "intro_glass"), ("Welcome Reveal", "intro_welcome")]
+STINGERS = [
+    ("TOG Stinger", "stinger", 1200),
+    ("TOG Stinger – Gold Iris", "stinger_iris", 1000),
+    ("TOG Stinger – Brand Bars", "stinger_bars", 1100),
+    ("TOG Stinger – Light Sweep", "stinger_light", 900),
+]
 
 
 def abgr(hex_rgb, alpha=255):
@@ -161,6 +177,8 @@ def build(base):
     media("Motion Background", "motion")
     media("Motion Background (Dark)", "motion_dark")
     media("Intro Sting", "intro", loop=False, restart=True, clear_end=False)
+    for label, key in INTROS:
+        media(f"Intro Sting – {label}", key, loop=False, restart=True, clear_end=False)
     media("3D Logo Loop", "corner")
     media("Lower Third Bar", "lower")
     image("Welcome Background", "welcome")
@@ -193,6 +211,7 @@ def build(base):
     main = [
         scene("TOG • Starting Soon", [("Motion Background", 0, 0), ("3D Logo Loop", 480, 0, 1.2), ("Countdown", 0, 0)]),
         scene("TOG • Intro", [("Welcome Background", 0, 0), ("Intro Sting", 0, 0)]),
+        *[scene(f"TOG • Intro ({label})", [("Welcome Background", 0, 0), (f"Intro Sting – {label}", 0, 0)]) for label, _ in INTROS],
         scene("TOG • Live", [("Camera 1", 0, 0), ("[Overlay] Corner Logo", 0, 0), ("[Overlay] Lower Third", 0, 0, 1.0, False)]),
         scene("TOG • Sermon", [("Camera 1", 0, 0), ("[Overlay] Corner Logo", 0, 0), ("[Overlay] Lower Third", 0, 0)]),
         scene("TOG • Sermon Title", [("Sermon Background", 0, 0), ("Sermon – Title", 210, 415), ("Sermon – Point", 260, 625)]),
@@ -203,20 +222,23 @@ def build(base):
     frame_scenes = build_frames(source, scene, text, base)
     order = main + frame_scenes + ["[Overlay] Corner Logo", "[Overlay] Lower Third"]
 
-    stinger = {
-        "name": "TOG Stinger", "uuid": uid("TOG Stinger"), "id": "obs_stinger_transition",
-        "versioned_id": "obs_stinger_transition", "settings": {
-            "path": path("stinger"), "tp_type": 0, "transition_point": 1200, "hw_decode": True, "preload": True,
-            "audio_monitoring": 0, "audio_fade_style": 1, "track_matte_enabled": False,
-        }, "mixers": 0, "sync": 0, "flags": 0, "volume": 1.0, "balance": 0.5, "enabled": True, "muted": False,
-        "hotkeys": {}, "private_settings": {},
-    }
+    def stinger(name, key, point):
+        return {
+            "name": name, "uuid": uid(name), "id": "obs_stinger_transition",
+            "versioned_id": "obs_stinger_transition", "settings": {
+                "path": path(key), "tp_type": 0, "transition_point": point, "hw_decode": True, "preload": True,
+                "audio_monitoring": 0, "audio_fade_style": 1, "track_matte_enabled": False,
+            }, "mixers": 0, "sync": 0, "flags": 0, "volume": 1.0, "balance": 0.5, "enabled": True, "muted": False,
+            "hotkeys": {}, "private_settings": {},
+        }
+
+    transitions = [stinger(name, key, point) for name, key, point in STINGERS]
     return {
         "name": "Throne of Grace",
         "current_scene": "TOG • Starting Soon", "current_program_scene": "TOG • Starting Soon",
         "scene_order": [{"name": n} for n in order],
         "sources": sources, "groups": [], "quick_transitions": [], "saved_projectors": [],
-        "transitions": [stinger], "current_transition": "TOG Stinger", "transition_duration": 300,
+        "transitions": transitions, "current_transition": "TOG Stinger", "transition_duration": 300,
         "preview_locked": False, "scaling_enabled": False, "scaling_level": 0, "scaling_off_x": 0.0, "scaling_off_y": 0.0,
         "modules": {},
     }
@@ -235,8 +257,10 @@ def validate(coll, base):
                 assert (KIT / rel).exists(), f"missing {rel}"
     assert all(o["name"] in names for o in coll["scene_order"])
     assert coll["current_scene"] in names
-    rel = coll["transitions"][0]["settings"]["path"].replace(base + "/", "")
-    assert (KIT / rel).exists()
+    assert len({t["name"] for t in coll["transitions"]}) == len(coll["transitions"])
+    for t in coll["transitions"]:
+        rel = t["settings"]["path"].replace(base + "/", "")
+        assert (KIT / rel).exists(), f"missing {rel}"
 
 
 if KIT.exists():

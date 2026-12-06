@@ -39,7 +39,7 @@ node tools/render_frames.mjs http://127.0.0.1:8787     # with tog-broadcast runn
 
 ## OBS livestream kit
 
-`docs/downloads/Throne-of-Grace-OBS-Kit.zip` contains a ready-made OBS scene collection (Windows and Mac versions) with 8 scenes, the brand stinger set as the scene transition, nested corner-logo and lower-third overlays, and a browser-source countdown (`obs/countdown.html`; edit the service times at the top). Unzip it to `C:\ThroneOfGrace` or `/Users/Shared/ThroneOfGrace`, then use **Scene Collection → Import**. Full steps are in `obs/OBS-README.txt`.
+`docs/downloads/Throne-of-Grace-OBS-Kit.zip` contains a ready-made OBS scene collection (Windows and Mac versions) with 11 scenes (four intros), the brand stinger set as the scene transition plus three more stingers to choose from, nested corner-logo and lower-third overlays, and a browser-source countdown (`obs/countdown.html`; edit the service times at the top). Unzip it to `C:\ThroneOfGrace` or `/Users/Shared/ThroneOfGrace`, then use **Scene Collection → Import**. Full steps are in `obs/OBS-README.txt`.
 
 Import into FreeShow with **File → Import → More options → Template / Overlay** (FreeShow 1.6.7+). The full guide is on the Pages site and in `KIT-README.txt`.
 
