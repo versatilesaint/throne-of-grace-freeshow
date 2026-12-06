@@ -10,6 +10,15 @@
       "name": "TOG • Intro"
     },
     {
+      "name": "TOG • Intro (Crown Rise)"
+    },
+    {
+      "name": "TOG • Intro (Glass Panels)"
+    },
+    {
+      "name": "TOG • Intro (Welcome Reveal)"
+    },
+    {
       "name": "TOG • Live"
     },
     {
@@ -156,6 +165,99 @@
       "settings": {
         "is_local_file": true,
         "local_file": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Intro-Sting.webm",
+        "looping": false,
+        "restart_on_activate": true,
+        "clear_on_media_end": false,
+        "close_when_inactive": false,
+        "hw_decode": true
+      },
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Intro Sting – Crown Rise",
+      "uuid": "a279cd5c-fb0d-5a8e-a797-c771500bf82c",
+      "id": "ffmpeg_source",
+      "versioned_id": "ffmpeg_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Intro-Sting-Crown.webm",
+        "looping": false,
+        "restart_on_activate": true,
+        "clear_on_media_end": false,
+        "close_when_inactive": false,
+        "hw_decode": true
+      },
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Intro Sting – Glass Panels",
+      "uuid": "4f9676b5-d2ad-5082-8bcd-8ac7e25b8e6a",
+      "id": "ffmpeg_source",
+      "versioned_id": "ffmpeg_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Intro-Sting-Glass.webm",
+        "looping": false,
+        "restart_on_activate": true,
+        "clear_on_media_end": false,
+        "close_when_inactive": false,
+        "hw_decode": true
+      },
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "Intro Sting – Welcome Reveal",
+      "uuid": "2f77884d-5697-5d92-a7df-f2a4673f1efa",
+      "id": "ffmpeg_source",
+      "versioned_id": "ffmpeg_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Intro-Sting-Welcome.webm",
         "looping": false,
         "restart_on_activate": true,
         "clear_on_media_end": false,
@@ -1250,6 +1352,324 @@
           {
             "name": "Intro Sting",
             "source_uuid": "1f329971-c10d-5f46-96a3-8c9e9c2360e8",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "TOG • Intro (Crown Rise)",
+      "uuid": "9777c42a-5d8e-51d8-80a4-5f668254ec31",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Welcome Background",
+            "source_uuid": "c9e811be-b4cf-55d9-b7e8-5e3283f797da",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Intro Sting – Crown Rise",
+            "source_uuid": "a279cd5c-fb0d-5a8e-a797-c771500bf82c",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "TOG • Intro (Glass Panels)",
+      "uuid": "9e5c2227-b6b3-5d1f-a9b0-aa915f0662ef",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Welcome Background",
+            "source_uuid": "c9e811be-b4cf-55d9-b7e8-5e3283f797da",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Intro Sting – Glass Panels",
+            "source_uuid": "4f9676b5-d2ad-5082-8bcd-8ac7e25b8e6a",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "name": "TOG • Intro (Welcome Reveal)",
+      "uuid": "f0588a07-ffa6-5ea8-9a5b-d68ff6daa233",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Welcome Background",
+            "source_uuid": "c9e811be-b4cf-55d9-b7e8-5e3283f797da",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Intro Sting – Welcome Reveal",
+            "source_uuid": "2f77884d-5697-5d92-a7df-f2a4673f1efa",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -7352,6 +7772,81 @@
         "path": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Transition-Sting.webm",
         "tp_type": 0,
         "transition_point": 1200,
+        "hw_decode": true,
+        "preload": true,
+        "audio_monitoring": 0,
+        "audio_fade_style": 1,
+        "track_matte_enabled": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "TOG Stinger – Gold Iris",
+      "uuid": "c3f8ac79-9f61-5985-8bf5-c931c738e570",
+      "id": "obs_stinger_transition",
+      "versioned_id": "obs_stinger_transition",
+      "settings": {
+        "path": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Transition-Sting-Iris.webm",
+        "tp_type": 0,
+        "transition_point": 1000,
+        "hw_decode": true,
+        "preload": true,
+        "audio_monitoring": 0,
+        "audio_fade_style": 1,
+        "track_matte_enabled": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "TOG Stinger – Brand Bars",
+      "uuid": "24a14b8c-56af-5362-adc0-b0a4cfc970be",
+      "id": "obs_stinger_transition",
+      "versioned_id": "obs_stinger_transition",
+      "settings": {
+        "path": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Transition-Sting-Bars.webm",
+        "tp_type": 0,
+        "transition_point": 1100,
+        "hw_decode": true,
+        "preload": true,
+        "audio_monitoring": 0,
+        "audio_fade_style": 1,
+        "track_matte_enabled": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "hotkeys": {},
+      "private_settings": {}
+    },
+    {
+      "name": "TOG Stinger – Light Sweep",
+      "uuid": "dacf09f6-611c-5862-9849-3d2a79a81196",
+      "id": "obs_stinger_transition",
+      "versioned_id": "obs_stinger_transition",
+      "settings": {
+        "path": "/Users/Shared/ThroneOfGrace/media/overlays/TOG-Transition-Sting-Light.webm",
+        "tp_type": 0,
+        "transition_point": 900,
         "hw_decode": true,
         "preload": true,
         "audio_monitoring": 0,

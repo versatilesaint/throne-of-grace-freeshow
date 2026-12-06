@@ -44,6 +44,8 @@ WHAT'S IN THE SCENE COLLECTION
 ------------------------------
 TOG • Starting Soon     Motion background, 3D logo and a live countdown to the next service.
 TOG • Intro             The 3D intro sting, which lands on the Welcome slide.
+TOG • Intro (Crown Rise) / (Glass Panels) / (Welcome Reveal)
+                        Three more intro stings, each landing on the Welcome slide.
 TOG • Live              Camera with the 3D corner logo. The lower third is hidden; click its
                         eye icon to show it.
 TOG • Sermon            Camera, corner logo and lower third shown.
@@ -61,8 +63,14 @@ TOG Frame • …           17 camera frames (Full, Picture-in-Picture, Dual, Sp
 
 The scene transition is already set to "TOG Stinger", the brand-colour wipe. OBS cuts to
 the new scene at 1.2 s, while the screen is fully covered.
-To set it up by hand: Scene Transitions > + > Stinger > choose media/overlays/TOG-Transition-Sting.webm,
-Transition Point Type: Time, Transition Point: 1200 ms.
+Three more stingers are in the transition list (the drop-down under Scene Transitions);
+pick one there to use it instead:
+   TOG Stinger – Gold Iris      gold-and-green iris, cuts at 1000 ms
+   TOG Stinger – Brand Bars     brand bars flip down and away, cuts at 1100 ms
+   TOG Stinger – Light Sweep    warm gold light flood, cuts at 900 ms
+To set one up by hand: Scene Transitions > + > Stinger > choose the file in media/overlays
+(TOG-Transition-Sting.webm, -Iris, -Bars or -Light), Transition Point Type: Time, and the
+Transition Point above (1200 ms for the original).
 
 ADDING FREESHOW LYRICS AND SCRIPTURE TO THE STREAM
 --------------------------------------------------
