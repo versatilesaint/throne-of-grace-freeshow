@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Transition sting – Light Sweep</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+  #stage{position:absolute;inset:0;overflow:hidden}
+  #sweep{position:absolute;top:-400px;left:0;width:3000px;height:1880px;transform-origin:50% 50%;
+    background:linear-gradient(90deg,rgba(243,196,74,0) 0%,rgba(243,196,74,.85) 22%,#fff3c4 38%,#ffffff 50%,#fff3c4 62%,rgba(243,196,74,.85) 78%,rgba(243,196,74,0) 100%)}
+  #wash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#fffbe8 0%,#fff3c4 45%,#f3c44a 100%)}
+  .world{position:absolute;left:960px;top:540px;transform-style:preserve-3d}
+  #st{position:absolute;inset:0;perspective:1600px}
+</style></head>
+<body><div id="stage"><div id="raysL"></div><div id="wash"></div><div id="sweep"></div><div id="st"><div class="world" id="world"></div></div><div id="fx"></div></div>
+<script type="module">
+// 1.8 s stinger: a warm gold light beam sweeps across and floods the screen, fully covered 0.6–1.15 s
+// (cut underneath at about 0.9 s); the logo glows in the light; the light drains away to the right.
+import { makeLogo3D, makeRays, makeSparks, seg, ease, lerp, ready } from "./common.js";
+const DUR = 1.8;
+const $ = (id) => document.getElementById(id);
+const sweep = $("sweep"), wash = $("wash");
+const rays = makeRays($("raysL"), 2600, "255,240,190");
+const logo = makeLogo3D($("world"), { width: 720, depth: 26, layers: 14 });
+const sparks = makeSparks($("fx"), 1920, 1080, 90, 29);
+window.renderAt = (t) => {
+  const x = lerp(-3100, 2700, ease.inOut(seg(t, 0.0, 1.55)));
+  sweep.style.transform = `translateX(${x}px) skewX(-20deg)`;
+  const w = ease.out(seg(t, 0.35, 0.6)) * (1 - ease.in(seg(t, 1.15, 1.6)));
+  wash.style.opacity = w;
+  wash.style.clipPath = `inset(0 0 0 ${lerp(0, 100, ease.in(seg(t, 1.15, 1.6)))}%)`;
+  rays.set(960, 540, t * 30, lerp(0.4, 1.2, seg(t, 0.3, 1.4)), Math.sin(seg(t, 0.3, 1.5) * Math.PI) * 0.7);
+  const lp = seg(t, 0.55, 0.85), lo = seg(t, 1.05, 1.25);
+  logo.set({ scale: lerp(0.8, 1, ease.out(lp)), ry: lerp(-30, 10, seg(t, 0.55, 1.25)), opacity: lp > 0 ? 1 - ease.in(lo) : 0, sheen: seg(t, 0.75, 1.15) });
+  sparks.burst(960, 540, seg(t, 0.6, 1.7), 1100, 1);
+};
+await ready();
+window.DURATION = DUR; window.renderAt(0); window.sceneReady = true;
+</script></body></html>

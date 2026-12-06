@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Intro sting – Crown Rise</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+  #stage{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 40%;overflow:hidden}
+  #bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#1b2a8f 0%,#0a1250 45%,#03071f 100%)}
+  #floor{position:absolute;left:-20%;right:-20%;top:640px;height:900px;transform-origin:50% 0;
+    background:repeating-linear-gradient(90deg,rgba(243,196,74,.35) 0 2px,transparent 2px 120px),repeating-linear-gradient(0deg,rgba(243,196,74,.35) 0 2px,transparent 2px 120px);
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+  #glow{position:absolute;left:560px;top:260px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(243,196,74,.55),rgba(243,196,74,0) 65%)}
+  #pillar{position:absolute;left:930px;top:0;width:60px;height:1080px;background:linear-gradient(90deg,transparent,rgba(255,244,200,.9),transparent);filter:blur(6px)}
+  .world{position:absolute;left:960px;top:470px;transform-style:preserve-3d}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="floor"></div><div id="raysL"></div><div id="glow"></div><div id="pillar"></div><div class="world" id="world"></div><div id="fx"></div></div>
+<script type="module">
+// 6 s: a gold light pillar rises from a glowing grid floor, the logo rises up through it and settles,
+// a crown glint, then everything lifts away and clears to transparent.
+import { makeLogo3D, makeRays, makeSparks, makeGlint, seg, ease, lerp, clamp, ready, LOGO } from "./common.js";
+const DUR = 6;
+const $ = (id) => document.getElementById(id);
+const bg = $("bg"), floor = $("floor"), glow = $("glow"), pillar = $("pillar");
+const rays = makeRays($("raysL"), 2800);
+const LW = 1000;
+const logo = makeLogo3D($("world"), { width: LW, depth: 36, layers: 22 });
+const sparks = makeSparks($("fx"), 1920, 1080, 120, 41);
+const rise = makeSparks($("fx"), 1920, 1080, 70, 57);
+const glint = makeGlint($("fx"), 320);
+const cx = 960, cy = 470;
+window.renderAt = (t) => {
+  const a = ease.out(seg(t, 0, 0.4)) * (1 - ease.in(seg(t, 5.2, 5.9)));
+  bg.style.opacity = a;
+  floor.style.opacity = a;
+  floor.style.transform = `rotateX(72deg) translateY(${-(t * 120) % 120}px)`;
+  const pl = seg(t, 0.2, 1.0), plOut = seg(t, 1.6, 2.4);
+  pillar.style.opacity = Math.sin(clamp(pl) * Math.PI / 2) * (1 - plOut) * a;
+  pillar.style.transform = `scaleX(${lerp(0.2, 3, ease.out(plOut))})`;
+  glow.style.opacity = ease.out(seg(t, 0.9, 1.8)) * a;
+  glow.style.transform = `scale(${1 + Math.sin(t * 2) * 0.04})`;
+  const ri = ease.outExpo(seg(t, 1.0, 2.2));
+  rays.set(cx, cy, t * 10, lerp(0.3, 1, ri), ri * a * 0.8);
+  // logo rises from below the floor, tilting up, then floats
+  const p = seg(t, 0.6, 2.0);
+  let y = lerp(700, 0, ease.outBack(p)), rx = lerp(-70, 0, ease.out(p)), scale = lerp(0.7, 1, ease.out(p)), z = 0, op = clamp(p * 3);
+  if (t > 2) { y += Math.sin((t - 2) * 1.5) * 8; rx += Math.sin((t - 2) * 1.1) * 3; }
+  const out = seg(t, 5.0, 5.8);
+  if (out > 0) { y -= ease.in(out) * 500; z += ease.in(out) * 900; op *= 1 - ease.in(out); }
+  logo.set({ rx, y, z, scale, opacity: op, sheen: seg(t, 2.3, 3.4) });
+  sparks.burst(cx, cy, seg(t, 1.8, 3.8), 1000, 1);
+  rise.drift(t, 7, ease.out(seg(t, 1.2, 2.2)) * (1 - ease.in(seg(t, 4.8, 5.6))));
+  const c = { x: cx + (LOGO.crown.x / LOGO.w - 0.5) * LW, y: cy + (LOGO.crown.y / LOGO.h - 0.5) * logo.height };
+  glint.set(c.x, c.y + y - 8, seg(t, 3.4, 4.2), t * 50);
+};
+await ready();
+window.DURATION = DUR; window.renderAt(0); window.sceneReady = true;
+</script></body></html>

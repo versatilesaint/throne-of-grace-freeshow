@@ -178,6 +178,21 @@ write("overlay", "tog_transition_sting", {
     "items": [media_item(trans, box(0, 0, 1920, 1080), loop=False)],
 }, [trans])
 
+# More stings (6 Dec 2026): three intros and three transitions, each as its own overlay.
+for ident, file, name, secs in (
+    ("tog_intro_sting_crown", "TOG-Intro-Sting-Crown.webm", "TOG Intro Sting – Crown Rise", 6),
+    ("tog_intro_sting_glass", "TOG-Intro-Sting-Glass.webm", "TOG Intro Sting – Glass Panels", 6),
+    ("tog_intro_sting_welcome", "TOG-Intro-Sting-Welcome.webm", "TOG Intro Sting – Welcome Reveal", 5),
+    ("tog_transition_sting_iris", "TOG-Transition-Sting-Iris.webm", "TOG Transition Sting – Gold Iris", 2),
+    ("tog_transition_sting_bars", "TOG-Transition-Sting-Bars.webm", "TOG Transition Sting – Brand Bars", 2.2),
+    ("tog_transition_sting_light", "TOG-Transition-Sting-Light.webm", "TOG Transition Sting – Light Sweep", 1.8),
+):
+    vid = ov / file
+    write("overlay", ident, {
+        "name": name, "color": GOLD, "category": None, "displayDuration": secs,
+        "items": [media_item(vid, box(0, 0, 1920, 1080), loop=False)],
+    }, [vid])
+
 # ---------------- CAMERA FRAMES (same windows as the broadcast studio; see frames/frames.json) ----------------
 FRAMES = json.loads((ROOT / "frames" / "frames.json").read_text())
 for f in FRAMES:

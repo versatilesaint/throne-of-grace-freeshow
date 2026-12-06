@@ -14,6 +14,12 @@ cp src/assets/logo.png dist/overlays/TOG-Logo-Transparent.png
 # Videos
 $R intro       --alpha --out dist/overlays/TOG-Intro-Sting.webm
 $R transition  --alpha --out dist/overlays/TOG-Transition-Sting.webm
+$R intro-crown      --alpha --out dist/overlays/TOG-Intro-Sting-Crown.webm
+$R intro-glass      --alpha --out dist/overlays/TOG-Intro-Sting-Glass.webm
+$R intro-welcome    --alpha --out dist/overlays/TOG-Intro-Sting-Welcome.webm
+$R transition-iris  --alpha --out dist/overlays/TOG-Transition-Sting-Iris.webm
+$R transition-bars  --alpha --out dist/overlays/TOG-Transition-Sting-Bars.webm
+$R transition-light --alpha --out dist/overlays/TOG-Transition-Sting-Light.webm
 $R corner-logo --alpha --out dist/overlays/TOG-Corner-Logo-3D.webm
 $R lower-third --alpha --out dist/overlays/TOG-Lower-Third-3D.webm
 $R motion-bg --crf 30 --out dist/backgrounds/TOG-Motion-Background.webm

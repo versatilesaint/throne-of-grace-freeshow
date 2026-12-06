@@ -33,6 +33,10 @@ Using it in service
 - TOG Intro Sting       Click to open the service. Plays once (7 s) and clears itself.
 - TOG Transition Sting  Click, then change your slide about 1 second later, while
                         the screen is fully covered. Clears itself after 2.5 s.
+- More intro stings     Crown Rise (6 s), Glass Panels (6 s), Welcome Reveal (5 s).
+                        Each plays once and clears itself.
+- More transitions      Gold Iris (2 s, cut at ~1.0 s), Brand Bars (2.2 s, cut at ~1.1 s),
+                        Light Sweep (1.8 s, cut at ~0.9 s).
 - TOG Corner Logo 3D    Leave on as a watermark (12 s seamless loop).
 - TOG Lower Third       Edit the two text lines (name, title), then click to show it.
 - Livestream templates  "TOG Lyrics - Livestream" and "TOG Scripture - Livestream" have

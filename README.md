@@ -11,6 +11,12 @@
 |---|---|---|
 | TOG Intro Sting | Overlay | 7 s 3D logo fly-in with light burst, ribbons and sparks. Clears itself. |
 | TOG Transition Sting | Overlay | 2.5 s brand-colour wipe. The screen is fully covered at about 1.2 s. |
+| TOG Intro Sting – Crown Rise | Overlay | 6 s: a gold light pillar on a glowing grid; the logo rises through it. Clears itself. |
+| TOG Intro Sting – Glass Panels | Overlay | 6 s: red, gold and navy glass panels swing open to reveal the logo. Clears itself. |
+| TOG Intro Sting – Welcome Reveal | Overlay | 5 s: calm spotlight, the logo, "Welcome" and "Hessle". Clears itself. |
+| TOG Transition Sting – Gold Iris | Overlay | 2 s gold-and-green iris. Fully covered 0.65–1.25 s (cut at about 1.0 s). |
+| TOG Transition Sting – Brand Bars | Overlay | 2.2 s: eight brand bars flip down and away. Fully covered 0.75–1.45 s (cut at about 1.1 s). |
+| TOG Transition Sting – Light Sweep | Overlay | 1.8 s warm gold light flood. Fully covered 0.6–1.15 s (cut at about 0.9 s). |
 | TOG Corner Logo 3D | Overlay | 12 s seamless 3D logo loop, top-right. |
 | TOG Corner Logo (Static) | Overlay | The same logo as a still PNG. |
 | TOG Lower Third | Overlay | Animated 3D bar with editable name and title. |

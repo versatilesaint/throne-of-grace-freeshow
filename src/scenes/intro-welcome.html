@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Intro sting – Welcome Reveal</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:"Montserrat","Segoe UI",Arial,sans-serif}
+  #stage{position:absolute;inset:0;perspective:1600px;overflow:hidden}
+  #bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0f8a3c 0%,#063d1c 50%,#031f0f 100%)}
+  #spot{position:absolute;left:460px;top:60px;width:1000px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.35),rgba(255,250,225,0) 62%)}
+  .world{position:absolute;left:960px;top:430px;transform-style:preserve-3d}
+  #words{position:absolute;left:0;right:0;top:720px;text-align:center;color:#fff;font-weight:800;font-size:58px;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+  #words span{display:inline-block}
+  #sub{position:absolute;left:0;right:0;top:810px;text-align:center;color:#f3c44a;font-weight:700;font-size:34px;letter-spacing:.5em;text-transform:uppercase}
+  #bar{position:absolute;left:660px;top:790px;width:600px;height:4px;background:#f3c44a;transform-origin:50% 50%}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="spot"></div><div class="world" id="world"></div><div id="words"></div><div id="bar"></div><div id="sub">Hessle</div><div id="fx"></div></div>
+<script type="module">
+// 5 s: calm welcome. A soft spotlight opens, the logo eases forward, "Welcome" types in letter by letter
+// over a gold rule with "Hessle" under it, then all fades to transparent.
+import { makeLogo3D, makeSparks, seg, ease, lerp, clamp, ready } from "./common.js";
+const DUR = 5;
+const $ = (id) => document.getElementById(id);
+const bg = $("bg"), spot = $("spot"), bar = $("bar"), sub = $("sub"), words = $("words");
+const letters = [..."Welcome"].map((ch) => { const s = document.createElement("span"); s.textContent = ch; words.appendChild(s); return s; });
+const logo = makeLogo3D($("world"), { width: 760, depth: 26, layers: 16 });
+const drift = makeSparks($("fx"), 1920, 1080, 50, 91);
+window.renderAt = (t) => {
+  const out = ease.in(seg(t, 4.2, 4.9));
+  const a = ease.out(seg(t, 0, 0.5)) * (1 - out);
+  bg.style.opacity = a;
+  spot.style.opacity = ease.out(seg(t, 0.2, 1.2)) * (1 - out);
+  spot.style.transform = `scale(${lerp(0.6, 1, ease.out(seg(t, 0.2, 1.4)))})`;
+  const lp = seg(t, 0.3, 1.5);
+  logo.set({ z: lerp(-900, 0, ease.out(lp)), ry: Math.sin(t * 1.1) * 6 * lp, rx: lerp(12, 0, ease.out(lp)), opacity: clamp(lp * 2) * (1 - out), sheen: seg(t, 1.5, 2.5) });
+  letters.forEach((s, i) => {
+    const p = ease.outBack(seg(t, 1.4 + i * 0.08, 1.9 + i * 0.08));
+    s.style.opacity = clamp(p) * (1 - out);
+    s.style.transform = `translateY(${lerp(40, 0, p)}px) rotateX(${lerp(80, 0, p)}deg)`;
+  });
+  const b = ease.inOut(seg(t, 1.9, 2.6));
+  bar.style.transform = `scaleX(${b})`; bar.style.opacity = b * (1 - out);
+  const sp = ease.out(seg(t, 2.4, 3.1));
+  sub.style.opacity = sp * (1 - out); sub.style.letterSpacing = lerp(0.9, 0.5, sp) + "em";
+  drift.drift(t, 7, ease.out(seg(t, 0.8, 1.8)) * (1 - out));
+};
+await ready();
+window.DURATION = DUR; window.renderAt(0); window.sceneReady = true;
+</script></body></html>

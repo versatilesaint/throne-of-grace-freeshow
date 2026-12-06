@@ -104,7 +104,7 @@
 
   <section id="frames">
     <h2>Camera frames</h2>
-    <p>17 camera layouts with see-through windows: one camera, picture-in-picture, two, three or four cameras, split screen, camera with Scripture, lyrics, slides, an announcement or a countdown, interviews, video-call guests and more. Each comes in two looks. The cameras stay in OBS, under the windows. The same frames are live templates on the <a href="https://broadcast.rccgthroneofgracehessleuk.org/control" target="_blank" rel="noopener">broadcast control page</a> (Templates › 6. Camera overlays), where they are resizable and can move the OBS cameras for you.</p>
+    <p>17 camera layouts with see-through windows: one camera, picture-in-picture, two, three or four cameras, split screen, camera with Scripture, lyrics, slides, an announcement or a countdown, interviews, video-call guests and more. Each comes in two looks. The cameras stay in OBS, under the windows. The same frames are live templates on the <a href="https://broadcast.rccgthroneofgracehessleuk.org/control" target="_blank" rel="noopener">broadcast control page</a> (Templates › 6. Camera overlays; every kit overlay is there too, marked “(kit)”), where they are resizable and can move the OBS cameras for you.</p>
     <div class="row-wrap">
       <div class="bgswitch" id="frlook" role="group" aria-label="Frame look">
         <button data-look="bold" aria-pressed="true">Bold 3D</button>
@@ -183,7 +183,7 @@
       <li><b>Import the templates.</b> In FreeShow, open <kbd>File</kbd> → <kbd>Import</kbd> → <kbd>More options</kbd> → <kbd>Template</kbd>, select every <code>.fstemplate</code> file in the kit's <code>freeshow</code> folder, and open them. FreeShow copies the backgrounds into its own data folder.</li>
       <li><b>Import the overlays.</b> Same place: <kbd>File</kbd> → <kbd>Import</kbd> → <kbd>More options</kbd> → <kbd>Overlay</kbd> and select every <code>.fsoverlay</code> file.</li>
       <li><b>Set your defaults.</b> Open a song, choose the <b>TOG Lyrics</b> template (or right-click it in the Templates tab and set it as the default for new shows). In the Scripture drawer, choose <b>TOG Scripture</b> as the Scripture template. <i>Imported an earlier version and Scripture still looks like FreeShow's default? Delete the three old TOG Scripture templates, import the Scripture files again, and choose TOG Scripture once more.</i></li>
-      <li><b>During service:</b> click <b>TOG Intro Sting</b> to open the service (it clears itself after 7 s). Use <b>TOG Transition Sting</b> between segments: change your slide about 1 second after starting it, while the screen is fully covered. Leave <b>TOG Corner Logo 3D</b> on as a watermark. For speakers, edit the two text lines in <b>TOG Lower Third</b> and click it.</li>
+      <li><b>During service:</b> click <b>TOG Intro Sting</b> (or one of the other intro stings: Crown Rise, Glass Panels, Welcome Reveal) to open the service; each clears itself. Use <b>TOG Transition Sting</b> (or Gold Iris, Brand Bars or Light Sweep) between segments: change your slide about 1 second after starting it, while the screen is fully covered. Leave <b>TOG Corner Logo 3D</b> on as a watermark. For speakers, edit the two text lines in <b>TOG Lower Third</b> and click it.</li>
     </ol>
     <div style="height:16px"></div>
     <div class="note">
@@ -210,6 +210,12 @@ const DESC = {
   tog_lower_third: "3D emerald, gold and navy bar with an animated logo badge. Edit the name and title text in FreeShow.",
   tog_intro_sting: "7-second opener: light burst, the logo flies in with a spin, ribbons and sparks. Clears itself.",
   tog_transition_sting: "2.5-second brand-colour wipe with a logo spin. Fully covers the screen from 0.9 to 1.5 s, so cut underneath then.",
+  tog_intro_sting_crown: "6-second opener: a gold light pillar on a glowing grid floor, the logo rises up through it, crown glint. Clears itself.",
+  tog_intro_sting_glass: "6-second opener: red, gold and navy glass panels swing in and open like doors to reveal the logo. Clears itself.",
+  tog_intro_sting_welcome: "5-second calm opener: soft spotlight, the logo, then \u201cWelcome\u201d and \u201cHessle\u201d over a gold rule. Clears itself.",
+  tog_transition_sting_iris: "2-second gold-and-green iris with a logo spin. Fully covers the screen from 0.65 to 1.25 s: cut at about 1 s.",
+  tog_transition_sting_bars: "2.2-second wave of eight brand-colour bars flipping down and away. Fully covered 0.75 to 1.45 s: cut at about 1.1 s.",
+  tog_transition_sting_light: "1.8-second warm gold light flood. Fully covered 0.6 to 1.15 s: cut at about 0.9 s.",
   tog_lyrics: "Big bold lyrics over the looping motion background.",
   tog_lyrics_livestream: "Lyrics in a branded bar along the bottom with a transparent background, for the livestream output.",
   tog_bible: "Gold-framed Scripture with the reference in a gold banner. Works with FreeShow's Bible drawer.",
